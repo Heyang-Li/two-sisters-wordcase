@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1e">
+<title>两个姐姐 · 词案簿</title>
+<meta name="description" content="妈妈发来照片，姐姐正在家过生日。一分钟后，你收到她从月球发来的求救。用十分钟读懂英文线索，找到两个姐姐的秘密。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:title" content="两个姐姐 · 词案簿">
+<meta property="og:description" content="妈妈发来照片，姐姐正在家过生日。一分钟后，你收到她从月球发来的求救。用十分钟读懂英文线索，找到两个姐姐的秘密。">
+<meta property="og:image" content="https://heyang-li.github.io/two-sisters-wordcase/birthday.jpg">
+<meta property="og:url" content="https://heyang-li.github.io/two-sisters-wordcase/">
+<link rel="icon" href="moon.webp" type="image/webp">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<div id="universe"></div><div id="veil"></div>
+<header>
+ <button id="brand" data-act="home" aria-label="词案簿，返回封面"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="13" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="22" cy="22" rx="22" ry="6.7" transform="rotate(-34 22 22)" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m30 5 2 4 4 2-4 1-2 5-2-5-5-1 5-2Z" fill="currentColor"/></svg><span>词案簿</span></button>
+ <div id="mobileTitle"></div>
+ <nav>
+  <button data-act="docs" id="evid" hidden></button>
+  <button data-act="book" aria-label="总结本" id="summary"></button>
+  <button data-act="stars" aria-label="生词本" id="marked"></button>
+  <button data-act="settings" id="gear" aria-label="阅读设置"></button>
+ </nav>
+</header>
+<main id="cover">
+  <div id="art" aria-hidden="true">
+    <div class="orbit"></div>
+    <div class="moonart"></div>
+    <div class="snapshot"><div class="picture"></div><div class="taken">10 / 06　 <i>生日快乐，林夏</i> ✦</div></div>
+    <div class="channel"><b>◉</b> 月球三号基地 <span>22:47</span></div>
+  </div>
+  <article>
+    <div class="eyebrow"><span class="littleline"></span> CASE A03 <b> / </b> 科幻悬疑</div>
+    <h1>两个姐姐</h1>
+    <div class="subtitle">TWO SISTERS</div>
+    <p id="hook"></p>
+    <div class="facts"><span id="clockicon"></span>约 10–12 分钟 <i></i> 3 个章节 <i></i> 25 个词与短语</div>
+    <div class="picks" id="setup"></div>
+    <div class="go"><button class="primary" id="start" data-act="start"></button><button id="restart" data-act="restart" hidden>重新开始</button></div>
+    <div class="savehint" id="savehint"></div>
+  </article>
+</main>
+<main id="play" hidden>
+  <aside>
+    <div class="asideHead"><div class="eyebrow"><span class="littleline"></span> CASE A03</div><h2>两个姐姐</h2></div>
+    <div class="smallMoon"></div>
+    <div class="route" id="route"></div>
+    <div class="help"><div>点英文单词，查看词义和发音</div><div>长按消息，或点译文图标看整句</div></div>
+    <button data-act="book" id="liveCount"></button>
+  </aside>
+  <section id="console" aria-label="空间站夜班聊天">
+   <div class="chtop"><span class="beacon"></span><div id="chtitle"></div><button data-act="switch" id="switch"></button></div>
+   <div id="feed" tabindex="0" aria-label="聊天记录和可选回复">
+    <section id="thread" aria-label="聊天记录"></section>
+    <div id="dock"></div>
+   </div>
+  </section>
+</main>
+<div id="layers"></div>
+<div id="snack" role="status" aria-live="polite"></div>
+<script src="case.js"></script>
+<noscript>请在支持 JavaScript 的浏览器中打开本页。</noscript>
+</body>
+</html>
