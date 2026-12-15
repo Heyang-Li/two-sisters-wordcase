@@ -1,0 +1,3058 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" content="#e9eff9"><title>词案簿 · 双世界试玩</title><meta name="description" content="翻聊天、找线索，跟着故事记英语单词。两个小世界，每篇约 12–15 分钟。"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="词案簿 · 双世界试玩"><meta property="og:description" content="从一只鲸鱼纸杯到雨夜的 608，来体验两篇可以查词、听音、拼写的故事。"><meta property="og:image" content="https://heyang-li.github.io/two-sisters-wordcase/duo/art/hotel.webp"><link rel="icon" href="data:,"><style>/* WordCase · mint ink & sunflower paper */
+:root{
+ --ink:#1c383d;--dark:#132f34;--light:#64797c;--mint:#d4f4e9;--teal:#087e70;--green:#129783;--line:#dde7e3;--paper:#fffefa;--yolk:#ffda60;
+ --base:'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif;
+ --en:'Avenir Next','Segoe UI',Arial,sans-serif;
+ --round:22px;--shadow:0 4px 0 #1e46370a,0 6px 22px #23382a05;
+ --safe:env(safe-area-inset-bottom,0px)
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#f7faf7;color:var(--ink);font:15px/1.55 var(--base);text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(#dae8e2 0.9px,transparent 1px) 0 0/17px 17px}
+[hidden]{display:none!important}
+button,input{color:inherit;font:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:0;padding:0;background:none;text-align:inherit;transition:background .15s,box-shadow .15s,transform .15s;touch-action:manipulation}
+button:active:not(.word){transform:translateY(1px)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e89e2f;outline-offset:3px}
+input{min-width:0;border:0;outline:none}
+.ic{flex-shrink:0;vertical-align:middle}
+h1,h2,h3,h4,p,blockquote{margin:0}
+h2{font-size:21px;line-height:1.36;font-weight:800;letter-spacing:.01em}
+h4{font-size:14px;line-height:1.6;margin:18px 0 9px}
+small,.hint{font-size:13px;color:var(--light)}
+.hint{margin:12px 0;line-height:1.7}
+b,strong{font-weight:700}
+em{font-style:normal}
+.flex,.row,.pair,.stats,.titleline,.tagrow{display:flex;gap:10px;align-items:center}
+.row,.titleline{justify-content:space-between}
+.grow{flex:1}
+.teal,.strong{color:var(--teal)}
+.btn{min-height:48px;padding:12px 19px;border:1.6px solid transparent;border-radius:15px;gap:12px;line-height:1.4;font-weight:700;font-size:15px;transition:filter .16s,transform .15s}
+.btn.primary{color:white;background:var(--ink);box-shadow:0 3px 0 #0a232a}
+.btn.soft{color:var(--teal);background:#e1f6ef}
+.btn.ghost{background:white;color:var(--ink);border-color:var(--line)}
+.btn.block{width:100%;margin-top:16px}
+.linkrow,.textlink{color:var(--teal);font-weight:600;gap:3px;font-size:14px;min-height:32px}
+.linkrow{gap:8px}
+.cent{display:flex;margin:8px auto 0}
+.icon{width:40px;height:40px;border-radius:50%;flex-shrink:0}
+.card{border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--round);background:#fff}
+.sprite{display:inline-block;aspect-ratio:1;background-image:url(art/girl.webp);background-position:var(--x) var(--y);background-size:300% 200%;background-repeat:no-repeat;flex:none}
+.sprite.boy{background-image:url(art/boy.webp)}
+.mast{width:100%}
+.mast>div,.page{width:min(1060px,92%);margin:auto}
+.mast>div{height:87px;display:flex;align-items:center;justify-content:space-between}
+.brand{gap:8px;font-size:25px;letter-spacing:.03em}
+.brand strong{font-weight:1000}
+.goal,.settings{border:1px solid #d2e0db;background:#fff;box-shadow:0 2px 0 #2547430b}
+.goal{border-radius:30px;min-height:39px;padding:0 14px;color:var(--ink);font-size:14px;font-weight:bold}
+.page{padding-bottom:calc(114px + var(--safe))}
+.narrow{max-width:640px;margin:0 auto}
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fffffffa;border-top:1px solid #dbe6e0;box-shadow:0 -4px 24px #1a3c3806;padding-bottom:var(--safe)}
+.navbar>div{display:flex;align-items:center;height:70px;max-width:800px;margin:auto}
+.navbar button{position:relative;flex:1;display:flex;flex-direction:column;gap:3px;color:#6c8182;font-size:12px;min-height:58px;font-weight:550}
+.navbar button.active{color:var(--teal);font-weight:800}
+.navbar .active:before{content:"";background:#d5f5e9;width:50px;height:29px;position:absolute;top:0;border-radius:24px;z-index:-1}
+.navbar .active .ic{stroke-width:2.35}
+.feature{position:relative;background:#fffdf6;isolation:isolate;overflow:hidden;display:flex;align-items:stretch;border-radius:30px;border:2px solid #27464a;box-shadow:0 5px 0 #24454b;min-height:344px}
+.photo{position:absolute;inset:0 0 0 41%;background:url(art/desk.webp) center 53%/cover no-repeat;z-index:-1}
+.photo:after{position:absolute;inset:0 auto 0 -1px;content:"";width:16%;background:#fffdf6;clip-path:polygon(0 0,100% 0,92% 6%,93% 9%,82% 15%,83% 20%,74% 25%,75% 33%,66% 41%,68% 46%,51% 59%,52% 63%,39% 67%,41% 73%,30% 79%,31% 82%,18% 90%,19% 95%,10% 100%,0 100%)}
+.copy{padding:38px 0 40px 4.8%;width:58%}
+.overline{display:flex;align-items:center;gap:13px;font-size:13px;letter-spacing:.07em;color:#4c7171}
+.sticker{background:#c7f1e6;border:1.5px solid var(--ink);border-radius:9px;font-weight:800;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;color:#164b48;transform:rotate(-3deg);letter-spacing:.05em}
+h1{font-size:clamp(31px,3.95vw,47px);line-height:1.26;letter-spacing:-.032em;font-weight:950;margin:20px 0 16px;position:relative;color:var(--dark)}
+h1 span{position:relative;white-space:nowrap}
+h1 span:after{position:absolute;inset:auto -1% 2%;height:31%;content:"";background:#ffdb65;transform:rotate(-2deg);z-index:-1;clip-path:polygon(0 28%,100% 0,98% 100%,46% 87%,2% 100%)}
+.diamond{vertical-align:top;margin-left:3px;transform:rotate(11deg)}
+.hook{font-size:15px;color:#526464;line-height:1.8;max-width:78%;letter-spacing:.01em}
+.stats{color:#4f686a;gap:6px;font-size:13px;margin:17px 0 22px;font-weight:550}
+.stats span{width:1px;background:#c8d8ce;height:12px;margin:0 8px}
+.btn.launch{background:#117d70;color:white;box-shadow:0 4px 0 #184242;border:1.7px solid var(--ink);width:196px;justify-content:space-between;min-height:52px;padding:12px 22px;font-size:17px;border-radius:15px;letter-spacing:.04em}
+.homebelow{display:grid;grid-template-columns:1.48fr 1fr;gap:29px;margin-top:31px}
+.titleline{margin:0 2px 13px}
+.titleline h2{font-size:20px;display:inline-flex;align-items:center;gap:9px}
+.titleline h2:before{content:"";width:6px;height:19px;background:#28aa96;border-radius:10px;transform:skew(-9deg)}
+.titleline .textlink{color:var(--light);font-size:13px;font-weight:500}
+.chapterlist{padding:1px 20px}
+.chapter{display:flex;width:100%;gap:14px;min-height:75px;justify-content:flex-start}
+.chapter+.chapter{border-top:1px dashed #d7e2db}
+.chapter .grow{display:flex;align-items:center;gap:20px}
+.chapter em{font-size:13px;color:#658183;font-weight:500}
+.chapter b{font-size:16px}
+.chapter.later>.ic{margin-right:4px;color:#859895}
+.chapter.current>.ic,.chapter.current em{color:var(--teal)}
+.miniart{width:46px;height:46px;display:grid;place-items:center;background:#d2f2ea;color:#167667;border-radius:15px;flex:none;position:relative}
+.art1{background:#fff0c8;color:#9f6c21}
+.art2{background:#e8ebfe;color:#626dae}
+.memo{min-height:152px;display:flex;align-items:center;border-radius:var(--round);background:#ddf5ea;border:1px solid #b8dfd0;padding:20px 23px;overflow:hidden;isolation:isolate;position:relative;box-shadow:var(--shadow)}
+.memo:after{content:'';position:absolute;width:202px;height:202px;bottom:-55px;right:-28px;background:radial-gradient(#82c8b8 1px,transparent 1px) 0 0/10px 10px;mask-image:linear-gradient(to left,#000,transparent);z-index:-1}
+.memo small{font-size:17px;font-weight:bold;color:#204c47}
+.memo p{color:#4c706d;font-size:13px;line-height:1.65;margin:6px 0;max-width:205px}
+.companion{position:absolute;right:-2%;width:39%;bottom:-11%;transform:rotate(-6deg);max-width:173px;z-index:-1}
+.microstar{position:absolute;right:32%;top:15%;color:#eeaf30;font-size:23px;z-index:-2}
+.settingrow{display:flex;align-items:center;width:100%;background:white;padding:0 18px;gap:11px;font-size:14px;font-weight:600;min-height:60px}
+.side .settingrow{margin-top:14px;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+.settingrow small{margin-left:auto;font-weight:500}
+.settingrow>.ic:last-child{color:#8b9998}
+.menu{padding:0 2px;overflow:hidden}
+.menu .settingrow+.settingrow{border-top:1px solid var(--line)}
+.worldpicture{position:relative;border-radius:24px;overflow:hidden}
+.worldpicture img{display:block;width:100%;aspect-ratio:2.3/1;object-fit:cover}
+.worldpicture .chip{position:absolute;top:15px;left:16px;background:#fffdf0}
+.heading{margin:18px 0 7px}
+.desc{font-size:15px;color:#4c6967;line-height:1.85;margin:11px 0 20px}
+.profile{display:flex;align-items:center;background:#d8f5ed;padding:16px;border-radius:var(--round);gap:10px;margin-bottom:18px;border:1px solid #b9e2d5}
+.profile .sprite{width:132px}
+.profile p{font-size:13px;margin:4px 0;color:#4b7770}
+body.modal{overflow:hidden}
+.shade{position:fixed;inset:0;background:#112e34a3;display:flex;align-items:center;justify-content:center;z-index:50;overscroll-behavior:contain;padding:18px}
+.sheet{box-sizing:border-box;position:relative;overflow-y:auto;overscroll-behavior:contain;width:min(450px,100%);background:var(--paper);padding:28px;max-height:94vh;max-height:94dvh;box-shadow:0 14px 70px #10313730;border-radius:27px;scrollbar-width:thin}
+.sheet .x{position:absolute;top:14px;right:14px;background:#edf3f0;width:34px;height:34px;z-index:5}
+.sheet h2{padding-right:28px}
+.sheet>h2:first-of-type{margin-bottom:16px}
+.sheet .eyebrow,.eyebrow{font-size:12px;text-transform:uppercase;color:var(--teal);font-weight:bold;letter-spacing:.09em;margin-bottom:6px}
+#toast{pointer-events:none;position:fixed;bottom:calc(14% + var(--safe));left:50%;background:#123338f2;transform:translate(-50%,8px);opacity:0;transition:all .15s;max-width:min(370px,88%);width:max-content;color:white;border-radius:14px;padding:12px 18px;text-align:center;font-size:14px;z-index:99}
+#toast.visible{opacity:1;transform:translate(-50%,0)}
+.avatars{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.portrait{position:relative;border-radius:19px;background:#fdebd4;flex-direction:column;gap:1px;padding:8px 0 10px;border:2px solid transparent;font-size:13px}
+.portrait+.portrait{background:#e2f4f1}
+.portrait .sprite{width:83%;max-width:134px}
+.portrait.on{border-color:#168e80;box-shadow:0 3px 0 #167366}
+.portrait .ic{position:absolute;right:9px;top:8px;fill:white;color:var(--teal)}
+.nick{margin:22px 0 12px;display:flex;gap:14px;align-items:center;font-size:14px;font-weight:bold}
+.nick input,.search{font-weight:400;font-size:16px;background:white;padding:10px 14px;border-radius:12px;border:1px solid var(--line);flex:1}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chips button{padding:8px 9px;border-radius:11px;font-size:14px;gap:4px;font-weight:500;color:#557272;border:1px solid #dce5e3;background:white;flex:1;white-space:nowrap}
+.chips button.on,.tabs button.on{background:#daf6ec;color:var(--teal);border-color:#8fcdbf;font-weight:bold}
+.identity{border:1px solid #bfded3;border-radius:23px;background:#e0f6ed;display:flex;flex-direction:column;align-items:center;padding:26px 10px 18px;position:relative;overflow:hidden}
+.identity:before{content:"";background:radial-gradient(#85cdb9 1px,transparent 1px) 0 0/10px 10px;position:absolute;inset:0;opacity:.45}
+.identity>*{position:relative}
+.identity .sprite{width:168px;margin:8px auto}
+.identity h2{padding:0}
+.identity small,.identity p{color:var(--teal);font-weight:650}
+.badgepin{width:54px;height:9px;border-radius:10px;background:#fff;margin:-10px auto 10px;box-shadow:inset 1px 2px 2px #12343433}
+.intro,.guide p{line-height:1.85}
+.guide p{color:#486767;font-size:14px}
+.intro{margin:16px 0}
+.how{display:flex;align-items:flex-start;gap:7px}
+.how svg{margin-top:2px;color:var(--green)}
+
+/* The message thread */
+body.reading{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+.reader{background:#f1f6f3;display:flex;flex-direction:column;position:relative;width:min(760px,100%);height:100vh;height:100dvh;overflow:hidden;margin:auto;box-shadow:0 0 60px #2a604714}
+.threadtop,.actions{flex-shrink:0;background:#fffefa}
+.threadtop{display:flex;align-items:center;gap:8px;padding:12px 19px;min-height:70px}
+.threadtop div{flex:1}
+.threadtop strong,.threadtop small{display:block}
+.threadtop strong{font-size:17px}
+.threadtop small{font-size:12px}
+.threadtop .icon{border-radius:12px;background:#eff5f2}
+.threadtop>.icon:first-child{background:none;margin-left:-9px}
+.readmode{font-size:13px;padding:6px 11px;border-radius:20px;background:#e5f7ef;color:var(--teal);font-weight:600}
+.bar{height:3px;background:#dfe9e7;flex:none}
+.bar span{display:block;height:100%;background:#27b299;border-radius:0 4px 4px 0}
+.thread{overscroll-behavior:contain;overflow-y:auto;min-height:0;flex:1;outline:none!important;scrollbar-width:thin;scrollbar-color:#c3d6cd transparent}
+.stream{width:min(680px,100%);padding:16px 24px 30px;margin:auto}
+.break{text-align:center;margin:0 0 14px}
+.break:not(:first-child){margin-top:38px;border-top:1px dashed #c1d4cb;padding-top:23px}
+.break b{color:#257567;display:inline-block;font-size:12px;background:#d2efe4;padding:3px 13px;border-radius:16px}
+.break strong{font-size:23px;display:block;margin-top:5px}
+.stamp{font-size:12px;color:#688680;letter-spacing:.05em;margin:20px 0 12px;text-align:center}
+.prose{font-size:15px;line-height:1.85;padding:6px 5px;color:#496660;margin:9px auto 12px}
+[data-bubble]{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+.msg{--who:#05655c;--m:#c4eee4;display:flex;align-items:flex-start;gap:11px;margin:17px 0}
+.msg.b{--who:#8d5221;--m:#ffe1ba}
+.msg.c{--who:#5d52a1;--m:#e7e2fe}
+.avatar{background:var(--m);color:var(--who);border-radius:13px;display:grid;place-items:center;font-size:15px;font-weight:bold;min-width:38px;height:38px;margin-top:1px}
+.msg>div{max-width:82%;min-width:0}
+.sender{font-weight:700;font-size:13px;color:var(--who);display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.sender>span{color:#748884;font-weight:400;font-size:11px}
+.bubble,.doc,.pf{border:1px solid #dde8e3;background:white;border-radius:4px 17px 17px;padding:12px 16px;line-height:1.76;font-size:16px;box-shadow:0 2px 1px #284e3b06}
+.en,.pftext,.rline{font-family:var(--en);font-size:17px;line-height:1.85;overflow-wrap:anywhere;letter-spacing:.004em}
+.word{display:inline;padding:4px 0;margin:-4px 0;border-radius:2px;line-height:inherit;text-align:left}
+.word.target{color:#086e62;font-weight:600;text-decoration:underline;text-decoration-color:#3cbca8;text-underline-offset:4px;text-decoration-thickness:1.7px}
+.word.starred{background:linear-gradient(transparent 55%,#ffdf7b90 55%)}
+.translate{width:27px;height:25px;vertical-align:middle;color:#708784;background:#eef5f1;border-radius:7px;margin-left:7px}
+.translate.on{color:var(--teal);background:#d2f2e5}
+.zh{font-family:var(--base);font-size:14px;color:#45635f;line-height:1.8;border-top:1px dashed #cadfd6;padding-top:8px;margin-top:9px}
+.msg.me{flex-direction:row-reverse;align-items:flex-end}
+.msg.me:not(.thought) .bubble{background:#c9f2e5;border-color:#b8e6d7;border-radius:18px 4px 18px 18px}
+.thought .sprite{width:76px;margin:-2px -5px -4px -7px}
+.thought .bubble{background:#fff9e1;border-color:#efdfaa;border-radius:18px 18px 4px 18px}
+.thought-tag{font-size:11px;display:block;color:#936516;letter-spacing:.05em;margin-bottom:4px;font-weight:bold}
+.doc{position:relative;margin:17px 18px;background:#fffefa;border:1px solid #d5e2de;border-radius:16px;padding:16px 19px;box-shadow:0 3px 0 #dce7df}
+.doc .label{font-weight:bold;font-size:13px;line-height:1.6;color:#456466;display:flex;gap:8px;align-items:center;padding-bottom:10px;margin-bottom:9px;border-bottom:1px dashed #ccdbd6}
+.doc .label svg{color:#128876}
+.sheet .doc{margin:16px 0}
+.aside{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:#277164;line-height:1.7;padding:12px 15px;border-radius:12px;background:#e0f0e7}
+.aside svg{margin-top:3px}
+.actions{padding:14px 30px calc(18px + var(--safe));border-top:1px solid #d8e5e0;box-shadow:0 -4px 26px #203a3b07;max-height:44dvh;overflow-y:auto}
+.actions .btn.block{margin:0}
+.pause,.qhead{display:flex;align-items:center;min-height:34px;margin-bottom:9px;font-size:15px;gap:8px}
+.pause{justify-content:space-between}
+.pause small{color:var(--teal)}
+.qface{width:48px;margin:-6px -4px -4px -6px}
+.responses,.ropts{display:flex;flex-direction:column;gap:8px}
+.response{font-size:15px;line-height:1.52;display:flex;justify-content:flex-start;align-items:center;gap:11px;min-height:46px;padding:10px 14px;background:#fff;border:1.3px solid #cddfda;border-radius:14px;box-shadow:0 2px 0 #dae7df;text-align:left}
+.response>span{font:bold 13px var(--en);display:grid;place-items:center;width:24px;height:24px;color:var(--teal);background:#dff4ec;border-radius:8px;flex-shrink:0}
+.latest{position:absolute;right:14px;border-radius:22px;padding:7px 12px;background:#174d46;color:#fff;font-size:12px;box-shadow:0 3px 10px #17363320}
+.spell .flex{justify-content:space-between}
+.spell p{margin:5px 0;font-size:14px;color:#677e7c}
+.spell .row .btn{min-height:40px;padding:9px 20px}
+.fragment{margin:8px 0 12px;font:17px/2 var(--en)}
+.fragment input{width:120px;max-width:100%;text-align:center;border-bottom:2px solid #189780;border-radius:6px 6px 0 0;background:#e2f4ee;font:600 17px/1.8 var(--en)}
+.pf{margin:10px 0;border-radius:15px;padding:10px 14px}
+.pf.on{background:#e0f6ee;border-color:#249a89}
+.pf .pick{display:flex;width:100%;justify-content:flex-start;font-size:14px;font-weight:700;color:#1f685f;padding:5px 0 10px}
+.pftext{font-size:15px;line-height:1.7}
+.wideSheet{width:min(600px,100%)}
+/* Vocabulary */
+.wordtitle{font:750 32px/1.3 var(--en);overflow-wrap:anywhere;display:flex;align-items:center;gap:12px;color:#173f40}
+.sheet .wordtitle:first-of-type{margin-bottom:7px}
+.wordtitle button,.speak{background:#e3f6ef;color:var(--teal)}
+.pron{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+.audio{font:15px/1.4 var(--en);background:white;color:#334f4e;min-height:39px;border:1px solid var(--line);border-radius:11px;padding:6px 10px}
+.audio.prefer,.audio.playing{color:var(--teal);background:#e1f6ef;border-color:#bbe3d7}
+.audio b{font-size:13px}
+.meaning{font-size:20px;font-weight:bold;margin:14px 0}
+.meaning em{color:var(--teal);font:italic 17px var(--en)}
+.chip{display:inline-flex;align-items:center;padding:3px 9px;background:#edf1ed;color:#48655f;font-size:12px;border-radius:7px}
+.chip.highlight{background:#ffefbd;color:#855b0e}
+.tagrow{gap:6px;flex-wrap:wrap}
+.tagrow small{font-size:11px}
+blockquote{font-size:14px;line-height:1.75;background:#f0f5f1;padding:14px;margin:16px 0;border-radius:14px;color:#516964;overflow-wrap:anywhere}
+blockquote b{color:var(--ink);font:500 17px/1.65 var(--en)}
+mark{color:#116e66;background:#caeee0;font-weight:bold;padding:0 2px;border-radius:4px}
+details{font-size:14px;margin:8px 0;color:#425e5b}
+details p{margin:9px 0;line-height:1.75}
+summary{cursor:pointer;color:var(--teal);font-weight:600;padding:6px 0}
+.pair{margin-top:18px}
+.pair .btn{flex:1;padding:11px 5px;gap:5px}
+.faved svg{fill:#ffd057;color:#b07a17}
+.unfav{color:#98aaa6}
+.search{display:flex;align-items:center;gap:10px;padding:9px 13px}
+.search input{flex:1;min-height:26px}
+.tabs{display:flex;margin:0 0 14px;gap:4px;background:white;border:1px solid #dce8e0;border-radius:15px;padding:5px}
+.tabs button{flex:1;padding:9px 3px;border-radius:11px;font-size:14px}
+#rows{padding:0 14px}
+.empty{padding:45px 0;text-align:center;color:var(--light)}
+.empty b{display:block;font-size:17px;color:var(--ink);margin:13px 0 8px}
+.empty p{font-size:13px}
+.empty button{margin-top:18px}
+.vrow{display:flex;align-items:center;gap:10px;padding:9px 0}
+.vrow+.vrow{border-top:1px solid #e4ece8}
+.vrow small{font-size:11px;flex:none}
+.vword{flex:1;align-items:flex-start;flex-direction:column;gap:1px;font:700 17px/1.5 var(--en)}
+.vword span{font-size:13px;color:var(--light);font-weight:400}
+.metrics>div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:10px 0;font-size:14px}
+.metrics b{color:var(--teal)}
+.summary{text-align:center;background:white;border-radius:24px;box-shadow:var(--shadow);padding:26px;margin-bottom:20px}
+.summary>p{color:#587471;font-size:14px;margin:8px 0}
+.summary .sprite{width:140px}
+.summary>small{color:var(--teal);letter-spacing:.06em}
+.summary h2{margin:8px 0}
+.endart{border-radius:17px;background:url(art/desk.webp) center/cover;margin-bottom:18px;padding:12px 0 0}
+.endart .sprite{width:165px;filter:drop-shadow(2px 2px 0 white) drop-shadow(-2px -2px 0 white)}
+.totals{display:flex;justify-content:space-evenly;margin:18px 0;padding:15px 0;font-size:13px;color:#4e716c;background:#e8f9f2;border:none}
+.totals b{display:block;color:var(--teal);font-size:27px}
+.summary .row{margin-top:16px}
+.reviewtop{display:flex;justify-content:space-between;color:var(--teal);font-size:14px;font-weight:600;margin:16px 2px}
+.recall{padding:22px}
+.rline{margin:22px 0 14px;font-size:22px;line-height:1.65}
+.rline strong{font-size:32px}
+.feedback{margin-top:15px;border-top:1px dashed #c7d9ce;padding-top:12px}
+.feedback b{color:var(--teal);font-size:13px}
+.feedback p{font-size:15px;color:#4f6964;margin-top:8px}
+.ropts,.rself{margin:15px 0}
+.rself{display:flex;gap:8px}
+.rself button{flex:1;padding:12px 3px;font-size:14px}
+@media(hover:hover){
+ .btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+ .response:hover,.settingrow:hover,.chapter:hover,.icon:hover,.word:hover{background-color:#def5eb}
+ .textlink:hover,.navbar button:hover{color:#0a9e88}
+}
+
+@media(min-width:761px) and (max-height:850px){
+ .mast>div{height:71px}.copy{padding-top:26px;padding-bottom:28px}h1{font-size:clamp(32px,3.8vw,42px);margin:14px 0 12px}.stats{margin:12px 0 16px}
+ .homebelow{margin-top:23px}.chapter{min-height:64px}.titleline{margin-bottom:10px}.memo{min-height:130px;padding:12px 19px}.memo p{margin:4px 0}.side .settingrow{min-height:54px;margin-top:12px}.navbar>div{height:62px}.companion{bottom:-20%}
+}
+@media(max-width:940px){
+ .memo{padding:16px}.memo p{max-width:155px}.companion{width:44%;bottom:-2%;right:-5%}
+ .chapter .grow{gap:13px}.homebelow{gap:18px}.chapterlist{padding:1px 14px}
+}
+@media(max-width:760px){
+ .mast>div,.page{width:min(94%,570px)}
+ .mast>div{height:70px}
+ .homebelow{display:flex;flex-direction:column;gap:20px}
+ .photo{left:0;right:0;top:0;bottom:auto;width:100%;height:auto;aspect-ratio:2/1;background-position:center 50%}
+ .photo:after{inset:auto -1px -1px;width:auto;height:18px;clip-path:polygon(0 15%,6% 22%,9% 12%,13% 16%,15% 34%,23% 25%,28% 43%,32% 27%,37% 20%,44% 47%,49% 32%,55% 28%,61% 50%,69% 16%,72% 32%,81% 7%,85% 18%,90% 14%,93% 26%,100% 9%,100% 100%,0 100%)}
+ .feature{display:block;border-radius:23px;border-width:1.5px;padding-top:50%}
+ .copy{width:auto;padding:5px 22px 23px}
+ .overline{position:absolute;top:14px;left:14px;background:#fffef5;border-radius:10px;box-shadow:0 2px 0 #1d4145;gap:10px;padding-right:12px;font-size:12px;border:1px solid var(--ink)}
+ .sticker{border:0;border-right:1px solid var(--ink);border-radius:9px 0 0 9px;transform:none;padding:5px 9px}
+ h1{font-size:clamp(26px,7vw,34px);margin:0 0 10px;line-height:1.25;letter-spacing:-.025em}
+ h1 br{display:none}.wide{display:none}
+ .hook{max-width:100%;font-size:14px;line-height:1.72}
+ .btn.launch{width:100%;margin:0;min-height:48px;font-size:16px;justify-content:center;gap:16px}
+ .stats{margin:11px 0 14px}
+ .chapter .grow{gap:18px}.chapter{min-height:67px}
+ .companion{max-width:160px;bottom:-12%;right:2%}
+ .memo p{max-width:60%}.memo{min-height:138px;padding:18px 22px}
+ .side .settingrow{min-height:55px}
+ .titleline h2{font-size:18px}.titleline{margin-bottom:10px}
+ .homebelow{margin-top:25px}
+ .navbar>div{height:64px}
+ .page{padding-bottom:calc(92px + var(--safe))}
+ .threadtop{padding:8px 14px;gap:6px;min-height:63px}
+ .threadtop strong{font-size:16px}
+ .threadtop .icon{width:37px;height:37px}
+ .actions{padding:10px 16px calc(16px + var(--safe))}
+ .stream{padding:13px 18px 23px}
+ .break strong{font-size:21px}
+ .bubble{padding:10px 13px}
+ .stamp{margin:14px auto 10px}
+ .msg{gap:9px;margin:15px 0}
+ .avatar{min-width:34px;height:34px;border-radius:12px}
+ .en,.pftext{font-size:16.5px;line-height:1.8}
+ .doc{margin:14px 3px;padding:14px}
+ .thought .sprite{width:63px}
+ .thought>div{max-width:83%}
+ .response{font-size:14px;min-height:44px;padding:8px 12px}
+ .qhead{font-size:14px;margin-bottom:6px}
+ .qface{width:41px;margin:-3px}
+ .prose{font-size:14px}
+ .shade{padding:0;align-items:flex-end}
+ .sheet{width:min(100%,590px);padding:25px 21px calc(22px + var(--safe));border-radius:24px 24px 0 0;max-height:92dvh}
+ .grab{width:37px;height:4px;background:#dce5de;border-radius:9px;position:absolute;top:8px;left:50%;transform:translateX(-50%)}
+ .sheet h2{font-size:21px}
+ .sheet .wordtitle{font-size:29px}
+ .summary{padding:20px 16px}
+}
+@media(max-width:540px){
+ .mast>div,.page{width:calc(100% - 32px)}
+ .mast>div{height:67px}.brand{font-size:22px;gap:6px}.brand svg{width:37px;height:36px}
+ .goal,.settings{min-height:34px;font-size:13px}.settings{width:35px;height:35px}
+ .goal{padding:0 11px;gap:6px}
+ .mast .flex{gap:7px}
+ .feature{padding-top:54%}.photo{aspect-ratio:1.84/1}
+ .copy{padding:3px 18px 20px}
+ h1 br{display:block}
+ h1{font-size:clamp(26px,7.7vw,35px)}
+ .diamond{width:18px}
+ .stats{font-size:12.5px;gap:6px}
+ .chapter b{font-size:15px}
+ .memo p{max-width:180px}
+ .miniart{width:40px;height:40px;border-radius:12px}
+ .chapter .grow{gap:10px}.chapter{gap:11px}
+ .chapter em{font-size:12px}
+ .card{border-radius:18px}
+ .companion{right:0}
+ .vrow{gap:6px}.vword{font-size:16px}
+ .vrow .icon{width:34px;height:34px}
+ .vrow small{font-size:10px}
+ .vword span{font-size:12px}
+ .profile .sprite{width:106px}
+ .sheet .chips button{font-size:13px;padding:9px 6px}
+ .audio{font-size:14px;padding:6px 8px;gap:6px}
+ .word{font-size:inherit}
+ .tagrow small{font-size:11px}
+}
+@media(max-width:365px){
+ .page,.mast>div{width:calc(100% - 24px)}.mast>div{height:60px}
+ .sheet{padding-inline:16px}.stream{padding-inline:12px}.chapter{gap:8px;min-height:59px}.chapter b{font-size:14px}.chapter .grow{gap:8px}
+ .companion{right:-6%}.microstar{display:none}.memo p{max-width:161px}.side .settingrow{font-size:13px;gap:6px}
+ .actions{padding-inline:11px}.response{font-size:13px;padding:7px 8px}
+ .sheet .chips{gap:4px}.sheet .chips button{font-size:12px;padding:8px 4px}
+ .sheet .audio{font-size:13px}.pair button{font-size:14px}
+ .qhead{font-size:13px}.threadtop small{font-size:11px}.threadtop strong{font-size:14px}
+ .portrait .sprite{width:70%}.sheet h4{margin:12px 0 5px}.rself button{font-size:13px}
+}
+@media(max-height:585px){
+ .reader .qface{display:none}.response{min-height:35px;padding:5px 10px}.qhead{min-height:20px}.responses{gap:5px}
+ .actions{max-height:49dvh;padding-block:8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+.readon,.readingMore .actions,.readingMore .latest{display:none}
+.readingMore .readon{display:flex;flex:none;font-size:14px;padding:15px 0 calc(15px + var(--safe));background:#fff;color:var(--teal);font-weight:650;border-top:1px solid var(--line)}
+@media(min-width:366px) and (max-width:540px){.wide{display:inline}}
+@media(min-width:761px) and (max-height:850px){.companion{max-width:140px;bottom:-12%;right:0}}
+
+
+button.playing{color:white!important;background:#057665!important}
+@media(max-width:420px){.sheet .chips{gap:5px}.audio{gap:5px}}
+
+
+.response[lang="en"],.pick[lang="en"],.actions .btn[lang="en"],.rself .btn{font-family:var(--en);letter-spacing:0}
+.response[lang="en"]{font-size:16px;line-height:1.4;font-weight:500}
+.pick[lang="en"]{font-size:15px}
+@media(max-width:540px){
+ .responses .response[lang="en"]{font-size:15px;line-height:1.34}
+ .pick[lang="en"]{font-size:14px}
+ .actions .btn[lang="en"]{padding-inline:9px}
+}
+@media(max-height:630px){
+ .responses .response[lang="en"]{font-size:14px;line-height:1.26}
+ .actions{max-height:52dvh}
+}
+
+/* Background stays in the transcript, independent of the first-run badge. */
+.recap{margin:8px auto 18px;background:#fffdf7;border:1px solid #d9e2d9;border-radius:17px;padding:17px 20px;box-shadow:0 3px 0 #274b3510;color:#364e4c}
+.recap-head{display:flex;align-items:center;gap:7px;color:#126e61;margin-bottom:11px;line-height:1.5;font-size:14px}
+.recap-head b{overflow-wrap:anywhere}
+.recap-head small{margin-left:auto;background:#def4ea;color:#166957;padding:3px 9px;border-radius:7px;font-size:12px;white-space:nowrap}
+.recap p{font-size:15px;line-height:1.8}
+.recap p+p{margin-top:7px}
+.recap .brief-goal{padding-top:10px;border-top:1px dashed #d4dfd8;margin-top:11px;color:#254947;font-weight:600}
+.recapButton{background:#f1f4f0;color:#345955}
+.answer-hint{font-size:12px;line-height:1.5;color:#587370;font-weight:400;margin-top:1px}
+.responses .response,.ropts .response,.response.single,.pf .response{
+ display:flex;align-items:stretch;padding:0;gap:0;min-height:46px;cursor:default;overflow:hidden;background:#fff;
+}
+.response .answer-key{
+ border-radius:0;align-self:stretch;min-height:44px;flex:0 0 46px;
+ font:750 16px/1 var(--en);color:#fff;background:#117b6f;
+}
+.response .answer-key:focus-visible{outline-offset:-4px}
+.choice-copy{flex:1;min-width:0;padding:9px 13px;align-self:stretch;display:flex;flex-flow:column;justify-content:center;text-align:left;touch-action:pan-y}
+.choice-copy .choice-en{line-height:1.52;overflow-wrap:anywhere}
+.choice-copy .word{padding:3px 0;margin:-3px 0}
+.choice-copy .zh{padding-top:6px;margin-top:5px;font-size:14px}
+.response.single{font-size:16px}
+.pf .response{min-height:41px;box-shadow:none;border-radius:11px;margin-bottom:9px;border:1px solid #b9d9d0;font-size:15px;color:#19554f}
+.pf .answer-key{min-height:42px;flex-basis:43px;background:#e1f2ec;color:#10675c}
+.pf .answer-key[aria-pressed=true]{background:#12695c;color:white}
+.pf .choice-copy{padding:6px 9px;font-weight:650}
+.pf.on .response{border-color:#1e907c}
+@media(hover:hover){.response .answer-key:hover{background:#0d504b;color:white}.choice-copy .word:hover{background:#d4f3eb}}
+@media(max-width:540px){
+ .recap{padding:14px 15px}
+ .recap p{font-size:14px;line-height:1.75}
+ .threadtop .readmode{padding:7px 9px}
+ .choice-copy{padding:7px 10px}
+ .choice-copy .choice-en{line-height:1.5}
+ .actions{max-height:49dvh;overscroll-behavior:contain}
+ .responses{gap:7px}
+ .answer-hint{font-size:11.5px}
+ .threadtop .icon{width:34px}
+ .qhead{margin-bottom:9px}
+}
+@media(max-width:365px){
+ .recap-head{font-size:13px;gap:5px}
+ .recap{padding:13px}
+ .threadtop{gap:4px;padding:7px 9px}
+ .threadtop .readmode{font-size:12px;padding:7px}
+ .threadtop>.icon:first-child{margin-left:-5px}
+ .threadtop strong{font-size:14px}
+ .response .answer-key{flex-basis:42px}
+ .choice-copy{padding:6px 8px}
+ .responses .response[lang="en"]{font-size:14px}
+ .choice-copy .choice-en{line-height:1.4}
+ .qhead{margin-bottom:7px}
+ .actions{max-height:53dvh}
+}
+@media(max-height:520px) and (orientation:landscape){.actions{max-height:50dvh}.responses .response{min-height:42px}}
+
+
+@media(max-width:365px){
+ .threadtop small{white-space:nowrap;font-size:10.5px}
+ .threadtop{gap:3px;padding-inline:7px}
+ .threadtop .readmode{padding-inline:6px}
+ .threadtop>.icon:first-child{width:29px}
+}
+
+/* World selection and Hotel 608 */
+.switcher{display:inline-flex;gap:5px;padding:4px;background:#ffffffc9;border:1px solid var(--line);border-radius:16px;margin:0 0 16px}
+.switcher button{padding:8px 15px;gap:8px;font-weight:650;border-radius:12px;min-height:38px;color:var(--light);font-size:14px}
+.switcher span{font:700 12px var(--en);letter-spacing:.06em}
+.switcher .chosen{background:var(--dark);color:white}
+.switcher .chosen span{color:#ffd571}
+.shelf{max-width:900px;margin:auto}
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:17px}
+.jacket,.boarding{overflow:hidden}
+.jacketimg{height:188px;position:relative;background-size:cover}
+.cover0{background-image:url(art/desk.webp);background-position:center 53%}
+.cover1,.hotel .photo,.hotel .endart{background-image:url(art/hotel.webp);background-position:center 60%}
+.jacketimg .chip{position:absolute;left:15px;top:13px;background:#fffdf4;color:#253b50;box-shadow:0 2px 0 #1f2f47}
+.jacket section{padding:18px}
+.jacket h2{font-size:21px;margin:8px 0;letter-spacing:-.03em}
+.jacket p,.boarding p{font-size:14px;color:var(--light);line-height:1.7}
+.boarding{background:#eef3fa;border:1px solid #cad8ea;border-radius:19px;margin:16px auto 0;text-align:left}
+.boarding .jacketimg{height:134px}
+.boarding>div+div{padding:14px 18px 19px}
+.boarding h2{font-size:20px;color:#192f54}
+.boarding .hint{font-size:13px;margin-top:8px}
+.boarding .btn{background:#233e68;color:#ffefc4}
+.scope{margin:12px 0}
+.results{background:#f3f6fa;border-radius:16px;margin:12px 0;padding:0 12px}
+.resultrow{display:flex;width:100%;padding:10px 0;color:var(--ink);gap:8px}
+.resultrow b{font:650 16px var(--en);margin-right:auto}
+.resultrow span{font-size:13px;color:var(--light)}
+.resultrow+.resultrow{border-top:1px dashed var(--line)}
+.examtags{flex-wrap:wrap;gap:6px}
+.examnote{font-size:12px;color:var(--light)}
+html.hotel{--ink:#263958;--dark:#152847;--teal:#295fa3;--mint:#e2edfc;--line:#d7e1ed;--light:#536784;--green:#3768a7;--paper:#fbfcff;background:#f1f5fc}
+.hotel body{background:radial-gradient(#ccdaeb .8px,transparent .95px) 0 0/17px 17px}
+.hotel .feature{border-color:#243551;background:#fffcf3;box-shadow:0 5px 0 #1a2e4c}
+.hotel .photo:after{background:#fffcf3}
+.hotel .overline{color:#516687}
+.hotel .sticker{background:#ffdc83;color:#192d49;transform:rotate(-2deg)}
+.hotel .btn.launch,.hotel .btn.primary{background:#243e66;color:white;box-shadow:0 3px 0 #0f2343}
+.hotel .goal,.hotel .settings,.hotel .threadtop .readmode,.hotel .threadtop .icon:not(:first-child){background:#e6eef9;color:#294671}
+.hotel .navbar button{color:#5b718c}
+.hotel .navbar .active{color:#234570}
+.hotel .navbar .active:before,.hotel .chips .on,.hotel .btn.soft{background:#d8e8fc;color:#22416a}
+.hotel .memo,.nightid{background:#e1edff;border-color:#bfcee0}
+.hotel .memo small,.hotel .memo p,.hotel .chapter em,.hotel .stats,.hotel .stats .ic,.hotel .hook{color:#465a76}
+.hotel .memo:after,.nightid:before{background:radial-gradient(#a9bfda 1px,transparent 1px) 0 0/10px 10px}
+.hotel .stats span{background-color:#a5b9d2}
+.hotel .chapter+.chapter{border-color:#d3dbe8}
+.hotel .art0{background:#e1ebff;color:#324c84}
+.hotel .reader{background:#edf2f9;border-color:#d8e0f1}
+.hotel .threadtop,.hotel .actions{background:#fcfdff;border-color:#d9e0ed}
+.hotel .threadtop small,.hotel .prose,.hotel .stamp,.hotel .sender>span{color:#526681}
+.hotel .bar span{background:#537fc0}
+.hotel .break b,.hotel .recap-head small{color:#305790;background:#e8f0fe}
+.hotel .recap{color:#3c526e;background:#fffdf7;border-color:#e1ddcc}
+.hotel .recap .brief-goal,.hotel .recap-head{color:#253e67}
+.hotel .msg.d{--who:#355694;--m:#d9e6fc}
+.hotel .msg.me:not(.thought) .bubble{background:#d6e6fd;border-color:#bfd5f5}
+.hotel .word.target{color:#185496;text-decoration-color:#659adc}
+.hotel .chips .on{border-color:#537fc0}
+.hotel .response .answer-key{background:#263e64;color:#fff;border-color:#20395c}
+.hotel .pf.on .answer-key{background:#ffdc83;color:#132848}
+.hotel .pf.on{background:#fff8e2;border-color:#aa781f}
+.hotel .answer-hint,.hotel .hint{color:#536888}
+.hotel .reader .doc{border-color:#cbd7ea}
+.hotel .doc .label{color:#42669b}
+.hotel .audio.prefer{background:#e4edff;color:#29497a;border-color:#95b6eb}
+.candlebox{text-align:center;margin:24px auto;color:#80522e;background:#fffcf2;border:1px solid #f0ddaf;max-width:330px;padding:20px 0 14px;border-radius:18px}
+.candlepair{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 15px}
+.candlepair span{color:#ffb75b;font:900 62px/1 var(--en);-webkit-text-stroke:1.8px #723f30;filter:drop-shadow(2px 2px 0 #E89448);transform:rotate(-7deg)}
+.candlepair span+span{color:#fac1af;transform:rotate(7deg)}
+.candlepair span:after,.candlepair span:before{content:'';height:7px;width:3px;background:#925a3e;border-radius:4px;display:block;margin:0 auto -6px}
+.candlepair span:after{height:11px;margin-top:-3px;background:#c0965d}
+.lastline{text-align:center;font-size:18px;color:#34496b;font-weight:bold;margin:24px 0;padding:24px 10px;border-top:1px dashed #bdcfe4}
+@media(max-width:760px){
+ .switcher{display:flex;margin:0 0 14px;border-radius:14px;padding:3px}
+ .switcher button{flex:1;font-size:13px;gap:6px;padding:7px 5px}
+ .worlds{grid-template-columns:1fr;gap:16px}
+ .jacketimg{height:auto;aspect-ratio:2.55/1}
+ .jacket section{padding:14px 16px 17px}
+ .jacket h2{font-size:19px}
+ .jacket .btn{margin-top:12px}
+ .hotel .copy h1 br{display:block}
+ .hotel .copy h1{font-size:clamp(26px,7.8vw,35px)}
+ .hotel .copy h1 span{margin:0 2px}
+ .mast>div{height:63px}
+ .hotel .feature{box-shadow:0 3px 0 #1a2e4c}
+ .threadtop strong{overflow-wrap:anywhere}
+ .board .chip{padding:5px 8px}
+ .scope .chips button{flex:1;min-width:0;padding:7px 3px;font-size:13px}
+}
+@media(max-width:385px){.hotel .threadtop strong{font-size:13px}.hotel .threadtop small{font-size:10.5px}.hotel .stats{font-size:12px}.hotel .threadtop{gap:4px;padding-inline:8px}}
+@media(max-height:660px) and (min-width:761px){.switcher{margin-bottom:9px}.mast>div{height:58px}}
+
+.keepword{display:inline-block;white-space:nowrap;max-width:100%;vertical-align:baseline}.keepword .word{vertical-align:baseline}
+@media(max-width:760px){.idpass .identity .sprite{width:min(145px,18dvh)}.jacketimg{aspect-ratio:2.85/1}.worlds{gap:12px}.jacket .btn{margin-top:10px}.jacket section{padding-top:11px;padding-bottom:15px}.world .desc{margin-bottom:8px}}
+@media(max-width:400px){.worlds .jacket h2{font-size:17px}.jacket .btn{min-height:43px;padding:9px}.worlds .jacketimg{aspect-ratio:3/1}}
+
+</style></head>
+<body><div id="app"></div><div id="layer"></div><div id="toast" role="status"></div>
+<script>window.ICONS={"House":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","Compass":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","BookMarked":"<path d=\"M10 2v8l3-3 3 3V2\"/><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/>","UserRound":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","UserRoundPen":"<path d=\"M2 21a8 8 0 0 1 10.821-7.487\"/><path d=\"M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/>","Bookmark":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"/>","Map":"<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/><path d=\"M15 5.764v15\"/><path d=\"M9 3.236v15\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","Star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Stars":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","GraduationCap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","Headphones":"<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"/>","Volume2":"<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"/>","VolumeX":"<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\"/><line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\"/>","Settings2":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","Play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","CheckCircle2":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","LockKeyhole":"<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>","Lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","FolderClosed":"<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/><path d=\"M2 10h20\"/>","FolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","FileCheck2":"<path d=\"M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m14 20 2 2 4-4\"/>","FilePenLine":"<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\"/><path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\"/><path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\"/><path d=\"M8 18h1\"/>","Image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>","Archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/><path d=\"M10 12h4\"/>","BriefcaseBusiness":"<path d=\"M12 12h.01\"/><path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\"/><path d=\"M22 13a18.15 18.15 0 0 1-20 0\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","NotebookTabs":"<path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M15 2v20\"/><path d=\"M15 7h5\"/><path d=\"M15 12h5\"/><path d=\"M15 17h5\"/>","LibraryBig":"<rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"/><path d=\"M7 3v18\"/><path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","RotateCw":"<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","List":"<path d=\"M3 5h.01\"/><path d=\"M3 12h.01\"/><path d=\"M3 19h.01\"/><path d=\"M8 5h13\"/><path d=\"M8 12h13\"/><path d=\"M8 19h13\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","AlignLeft":"<path d=\"M21 5H3\"/><path d=\"M15 12H3\"/><path d=\"M17 19H3\"/>","MoveRight":"<path d=\"M18 8L22 12L18 16\"/><path d=\"M2 12H22\"/>","Timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Languages":"<path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12\"/><path d=\"M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Minus":"<path d=\"M5 12h14\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ScanSearch":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m16 16-1.9-1.9\"/>","TriangleAlert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","AudioLines":"<path d=\"M2 10v3\"/><path d=\"M6 6v11\"/><path d=\"M10 3v18\"/><path d=\"M14 8v7\"/><path d=\"M18 5v13\"/><path d=\"M22 10v3\"/>","MessageCircle":"<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>","MessagesSquare":"<path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/><path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","Mic":"<path d=\"M12 19v3\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"/>","BarChart3":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","ChartNoAxesColumnIncreasing":"<path d=\"M5 21v-6\"/><path d=\"M12 21V9\"/><path d=\"M19 21V3\"/>","Flag":"<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>","LogOut":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","MoreHorizontal":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","Send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","CalendarCheck":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"m9 16 2 2 4-4\"/>","Inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>","BookHeart":"<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/><path d=\"M8.62 9.8A2.25 2.25 0 1 1 12 6.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","MousePointerClick":"<path d=\"M14 4.1 12 6\"/><path d=\"m5.1 8-2.9-.8\"/><path d=\"m6 12-1.9 2\"/><path d=\"M7.2 2.2 8 5.1\"/><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"/>","Clapperboard":"<path d=\"m12.296 3.464 3.02 3.956\"/><path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z\"/><path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"m6.18 5.276 3.1 3.899\"/>","Coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","BadgeCheck":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>","Brain":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5\"/><path d=\"M17.997 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.464\"/><path d=\"M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.464\"/><path d=\"M6.003 5.125a4 4 0 0 0-2.526 5.77\"/>","ChartColumnIncreasing":"<path d=\"M13 17V9\"/><path d=\"M18 17V5\"/><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M8 17v-3\"/>","CirclePlay":"<path d=\"M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","Pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>","PenLine":"<path d=\"M13 21h8\"/><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>","Cloud":"<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/>","Moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","Sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","CheckSquare":"<path d=\"M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344\"/><path d=\"m9 11 3 3L22 4\"/>","PenTool":"<path d=\"M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z\"/><path d=\"m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18\"/><path d=\"m2.3 2.3 7.286 7.286\"/><circle cx=\"11\" cy=\"11\" r=\"2\"/>","Shuffle":"<path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"/>","Tags":"<path d=\"M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z\"/><path d=\"M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193\"/><circle cx=\"10.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/>","BookCheck":"<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/><path d=\"m9 9.5 2 2 4-4\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","Heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","Circle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/>","PauseCircle":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"10\" x2=\"10\" y1=\"15\" y2=\"9\"/><line x1=\"14\" x2=\"14\" y1=\"15\" y2=\"9\"/>","ArrowDown":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","WandSparkles":"<path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\"/><path d=\"m14 7 3 3\"/><path d=\"M5 6v4\"/><path d=\"M19 14v4\"/><path d=\"M10 2v2\"/><path d=\"M7 8H3\"/><path d=\"M21 16h-4\"/><path d=\"M11 3H9\"/>","SquarePen":"<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/><path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\"/>","BookmarkCheck":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"/><path d=\"m9 10 2 2 4-4\"/>","CircleDashed":"<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\"/><path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\"/><path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\"/><path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\"/><path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\"/><path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\"/><path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\"/><path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\"/>","ClipboardList":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","CircleUserRound":"<path d=\"M17.925 20.056a6 6 0 0 0-11.851.001\"/><circle cx=\"12\" cy=\"11\" r=\"4\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","FileClock":"<path d=\"M16 22h2a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v2.85\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 14v2.2l1.6 1\"/><circle cx=\"8\" cy=\"16\" r=\"6\"/>","FileSearch":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><circle cx=\"11.5\" cy=\"14.5\" r=\"2.5\"/><path d=\"M13.3 16.3 15 18\"/>","CornerDownRight":"<path d=\"m15 10 5 5-5 5\"/><path d=\"M4 4v7a4 4 0 0 0 4 4h12\"/>","Maximize2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","NotepadText":"<path d=\"M8 2v4\"/><path d=\"M12 2v4\"/><path d=\"M16 2v4\"/><rect width=\"16\" height=\"18\" x=\"4\" y=\"4\" rx=\"2\"/><path d=\"M8 10h6\"/><path d=\"M8 14h8\"/><path d=\"M8 18h5\"/>","Files":"<path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/><path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\"/><path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\"/>","FileDown":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","Monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>","ChevronUp":"<path d=\"m18 15-6-6-6 6\"/>","Headset":"<path d=\"M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z\"/><path d=\"M21 16v2a4 4 0 0 1-4 4h-5\"/>","Radio":"<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\"/><path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\"/><path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\"/><path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","Dot":"<circle cx=\"12.1\" cy=\"12.1\" r=\"1\"/>","Folder":"<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>","SearchCheck":"<path d=\"m8 11 2 2 4-4\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>","ScrollText":"<path d=\"M15 12h-5\"/><path d=\"M15 8h-5\"/><path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>","Undo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","BadgeInfo":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><line x1=\"12\" x2=\"12\" y1=\"16\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"8\" y2=\"8\"/>","Mail":"<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>","Paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\"/>","StickyNote":"<path d=\"M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z\"/><path d=\"M15 3v5a1 1 0 0 0 1 1h5\"/>","Award":"<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>","Hourglass":"<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>","ScanEye":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><path d=\"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0\"/>","BookText":"<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/><path d=\"M8 11h8\"/><path d=\"M8 7h6\"/>","Activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","Eraser":"<path d=\"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21\"/><path d=\"m5.082 11.09 8.828 8.828\"/>","MessageSquareText":"<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/><path d=\"M7 11h10\"/><path d=\"M7 15h6\"/><path d=\"M7 7h8\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","RotateCcwKey":"<path d=\"M12 7v6\"/><path d=\"M12 9h2\"/><path d=\"M3 12a9 9 0 1 0 9-9 9.74 9.74 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><circle cx=\"12\" cy=\"15\" r=\"2\"/>"};</script><script>// One entry per target sense. Inflections share its reading history.
+// UK/US stress and vowels checked against the Cambridge English pronunciation entries.
+window.LEX = {
+  career: {
+    uk: 'kəˈrɪə', us: 'kəˈrɪr', pos: 'n.', zh: '职业生涯',
+    more: 'a career in music 音乐生涯。change careers 指转行。',
+    forms: ['careers'],
+    example: 'She began her career in a small theatre.',
+    translation: '她的职业生涯始于一家小剧院。',
+    wrong: ['专业培训', '试用期'],
+    choicesEn: ['a working life', 'job training', 'a trial period']
+  },
+  recruit: {
+    uk: 'rɪˈkruːt', us: 'rɪˈkruːt', pos: 'v.', zh: '招聘；招募',
+    more: 'recruit volunteers 招募志愿者。作名词时，a new recruit 指新成员。',
+    forms: ['recruits', 'recruited', 'recruiting'],
+    example: 'The island hospital is recruiting nurses.',
+    translation: '岛上的医院正在招聘护士。',
+    wrong: ['培训', '调派'],
+    choicesEn: ['hire new workers', 'train workers', 'transfer workers']
+  },
+  staff: {
+    uk: 'stɑːf', us: 'stæf', pos: 'n.', zh: '员工；全体职员',
+    more: 'staff 统称一群员工。单说一名员工可用 a member of staff。',
+    forms: [],
+    example: 'The hotel offers free meals to its staff.',
+    translation: '这家酒店为员工提供免费餐食。',
+    wrong: ['住客', '供应商'],
+    choicesEn: ['employees', 'guests', 'suppliers']
+  },
+  department: {
+    uk: 'dɪˈpɑːtmənt', us: 'dɪˈpɑːrtmənt', pos: 'n.', zh: '部门',
+    more: 'the sales department 销售部。大学里的系也可以叫 department。',
+    forms: ['departments'],
+    example: 'All three departments share one printer.',
+    translation: '三个部门共用一台打印机。',
+    wrong: ['分公司', '楼层'],
+    choicesEn: ['a unit in a company', 'a branch office', 'a floor in a building']
+  },
+  apply: {
+    uk: 'əˈplaɪ', us: 'əˈplaɪ', pos: 'v.', zh: '申请',
+    more: 'apply to a company for a job 向一家公司申请工作。to 后接机构，for 后接所申请的事物。',
+    forms: ['applies', 'applied', 'applying'],
+    example: 'You can apply for a library card online.',
+    translation: '你可以在网上申请借书证。',
+    wrong: ['续用', '注销'],
+    choicesEn: ['make a formal request', 'renew something', 'cancel something']
+  },
+  assignment: {
+    uk: 'əˈsaɪnmənt', us: 'əˈsaɪnmənt', pos: 'n.', zh: '指派的任务',
+    more: 'a special assignment 一项特别任务。课堂里也可指老师布置的作业。',
+    forms: ['assignments'],
+    example: 'Her next assignment took her to a fishing village.',
+    translation: '下一项任务让她去了一个渔村。',
+    wrong: ['私人邀请', '假期'],
+    choicesEn: ['a task you are given', 'a personal invitation', 'a holiday']
+  },
+  project: {
+    uk: 'ˈprɒdʒekt', us: 'ˈprɑːdʒekt', pos: 'n.', zh: '项目',
+    more: 'lead a project 负责一个项目。作名词时重读第一个音节。',
+    forms: ['projects'],
+    example: 'The city will fund two new projects this year.',
+    translation: '今年市政府将资助两个新项目。',
+    wrong: ['奖项', '协会'],
+    choicesEn: ['a planned piece of work', 'an award for good work', 'a formal association']
+  },
+  contact: {
+    uk: 'ˈkɒntækt', us: 'ˈkɑːntækt', pos: 'n.', zh: '联系人',
+    more: 'emergency contact 紧急联系人。作动词时可直接说 contact me 联系我。',
+    forms: ['contacts'],
+    example: 'Please list one emergency contact on the form.',
+    translation: '请在表格上填写一位紧急联系人。',
+    wrong: ['担保人', '见证人'],
+    choicesEn: ['someone to call', 'someone who guarantees a loan', 'someone who saw it happen']
+  },
+  arrange: {
+    uk: 'əˈreɪndʒ', us: 'əˈreɪndʒ', pos: 'v.', zh: '安排',
+    more: 'arrange a meeting 安排会议。arrange for someone to do something 安排某人做某事。',
+    forms: ['arranges', 'arranged', 'arranging'],
+    example: 'The school arranged a bus for the trip.',
+    translation: '学校为这次出行安排了一辆大巴。',
+    wrong: ['取消', '检查'],
+    choicesEn: ['organise', 'cancel', 'inspect']
+  },
+  proposal: {
+    uk: 'prəˈpəʊzəl', us: 'prəˈpoʊzəl', pos: 'n.', zh: '提案；方案',
+    more: 'submit a proposal 提交提案。a marriage proposal 指求婚。',
+    forms: ['proposals'],
+    example: 'Residents voted on a proposal for a new park.',
+    translation: '居民们就新建公园的提案进行了投票。',
+    wrong: ['选址', '收费标准'],
+    choicesEn: ['a suggested plan', 'a choice of location', 'a list of fees']
+  },
+  design: {
+    uk: 'dɪˈzaɪn', us: 'dɪˈzaɪn', pos: 'n.', zh: '设计；设计图',
+    more: 'the final design 最终设计。也可以作动词，如 design a logo 设计标志。',
+    forms: ['designs'],
+    example: 'The museum chose a bold design for its new entrance.',
+    translation: '博物馆为新入口选了一款大胆的设计。',
+    wrong: ['标语', '颜色'],
+    choicesEn: ['a plan for how something looks', 'a short phrase for an ad', 'a particular colour']
+  },
+  consumer: {
+    uk: 'kənˈsjuːmə', us: 'kənˈsuːmɚ', pos: 'n.', zh: '消费者',
+    more: 'consumer rights 消费者权益。consumer goods 指日常消费品。',
+    forms: ['consumers'],
+    example: 'Consumers want clearer labels on food.',
+    translation: '消费者希望食品标签标注得更清楚。',
+    wrong: ['生产商', '经销商'],
+    choicesEn: ['someone who buys things to use', 'someone who makes goods', 'someone who sells goods']
+  },
+  appeal: {
+    uk: 'əˈpiːl', us: 'əˈpiːl', pos: 'v.', zh: '吸引；有吸引力',
+    more: 'appeal to someone 对某人有吸引力。作名词时常见于 have wide appeal 广受欢迎。',
+    forms: ['appeals', 'appealed', 'appealing'],
+    example: 'These night tours appeal to young travellers.',
+    translation: '这些夜游活动很吸引年轻游客。',
+    wrong: ['限制', '依赖'],
+    choicesEn: ['attract interest', 'set limits', 'depend on others']
+  },
+  material: {
+    uk: 'məˈtɪəriəl', us: 'məˈtɪriəl', pos: 'n.', zh: '资料；素材',
+    more: 'source material 原始资料。building materials 指建筑材料。',
+    forms: ['materials'],
+    example: 'I collected material for a book about street food.',
+    translation: '我为一本介绍街头美食的书搜集了素材。',
+    wrong: ['资金', '订单'],
+    choicesEn: ['information to use', 'money to spend', 'orders to fill']
+  },
+  source: {
+    uk: 'sɔːs', us: 'sɔːrs', pos: 'n.', zh: '来源；出处',
+    more: 'a reliable source 可靠的消息来源。cite a source 注明出处。',
+    forms: ['sources'],
+    example: 'The reporter refused to name her source.',
+    translation: '记者拒绝透露消息来源。',
+    wrong: ['编辑', '赞助人'],
+    choicesEn: ['a provider of information', 'a news editor', 'a sponsor']
+  },
+  version: {
+    uk: 'ˈvɜːʃən', us: 'ˈvɝːʒən', pos: 'n.', zh: '版本',
+    more: 'an earlier version 较早的版本。your version of events 指你对事情经过的说法。',
+    forms: ['versions'],
+    example: 'I prefer the old version of this song.',
+    translation: '这首歌我更喜欢旧版。',
+    wrong: ['歌名', '封面'],
+    choicesEn: ['one form of the same work', 'the title of a song', 'the cover of an album']
+  },
+  specific: {
+    uk: 'spəˈsɪfɪk', us: 'spəˈsɪfɪk', pos: 'adj.', zh: '具体的；明确的',
+    more: 'a specific example 一个具体的例子。也可表示特定的，如 a specific person 某个特定的人。',
+    forms: [],
+    example: 'Could you give me a more specific reason?',
+    translation: '你能给我一个更具体的理由吗？',
+    wrong: ['可信的', '直接的'],
+    choicesEn: ['exact and clear', 'easy to believe', 'straight to the point']
+  },
+  detail: {
+    uk: 'ˈdiːteɪl', us: 'ˈdiːteɪl', pos: 'n.', zh: '细节',
+    more: 'in detail 详细地。contact details 指联系方式。',
+    forms: ['details'],
+    example: 'She remembered every detail of the wedding.',
+    translation: '婚礼上的每个细节她都记得。',
+    wrong: ['宾客', '地点'],
+    choicesEn: ['a small part of something', 'a guest at an event', 'a place for an event']
+  },
+  evidence: {
+    uk: 'ˈevɪdəns', us: 'ˈevədəns', pos: 'n.', zh: '证据',
+    more: '通常不可数。说一条证据用 a piece of evidence，确凿的证据可说 solid evidence。',
+    forms: [],
+    example: 'The old photo gave us the evidence we needed.',
+    translation: '这张老照片提供了我们需要的证据。',
+    wrong: ['灵感', '信心'],
+    choicesEn: ['facts that show what happened', 'a spark of inspiration', 'a feeling of confidence']
+  },
+  credit: {
+    uk: 'ˈkredɪt', us: 'ˈkredɪt', pos: 'n.', zh: '功劳；认可',
+    more: 'give someone credit for something 肯定某人的贡献。take credit for something 把功劳归于自己。',
+    forms: ['credits'],
+    example: 'The coach gave the team full credit for the win.',
+    translation: '教练把获胜的功劳全归给了队员们。',
+    wrong: ['奖金', '奖杯'],
+    choicesEn: ['recognition for good work', 'a cash prize', 'a trophy']
+  },
+  author: {
+    uk: 'ˈɔːθə', us: 'ˈɑːθɚ', pos: 'n.', zh: '作者',
+    more: 'the lead author 第一作者。author 也可作动词，表示撰写。',
+    forms: ['authors'],
+    example: 'The author of the novel grew up here.',
+    translation: '这本小说的作者就是在这里长大的。',
+    wrong: ['译者', '出版商'],
+    choicesEn: ['the writer', 'the translator', 'the publisher']
+  },
+  publish: {
+    uk: 'ˈpʌblɪʃ', us: 'ˈpʌblɪʃ', pos: 'v.', zh: '发布；出版',
+    more: 'publish the results 公布结果。be published online 在网上发表。',
+    forms: ['publishes', 'published', 'publishing'],
+    example: 'The club will publish the results on Friday.',
+    translation: '俱乐部将在周五公布结果。',
+    wrong: ['核对', '封存'],
+    choicesEn: ['make public', 'check for mistakes', 'keep sealed']
+  },
+  update: {
+    uk: 'ʌpˈdeɪt', us: 'ʌpˈdeɪt', pos: 'v.', zh: '更新',
+    more: 'update the list 更新名单。update someone on something 向某人通报最新进展。',
+    forms: ['updates', 'updated', 'updating'],
+    example: 'Please update your address before you move.',
+    translation: '请在搬家前更新你的地址。',
+    wrong: ['隐藏', '核实'],
+    choicesEn: ['make current', 'keep hidden', 'check for accuracy']
+  },
+  management: {
+    uk: 'ˈmænɪdʒmənt', us: 'ˈmænədʒmənt', pos: 'n.', zh: '管理层',
+    more: 'senior management 高层管理人员。也可指管理这件事，如 time management 时间管理。',
+    forms: [],
+    example: 'The hotel management agreed to a refund.',
+    translation: '酒店管理层同意退款。',
+    wrong: ['前台员工', '住客代表'],
+    choicesEn: ['the people in charge', 'the front desk staff', 'the people speaking for guests']
+  },
+  schedule: {
+    uk: 'ˈʃedʒuːl', us: 'ˈskedʒuːl', pos: 'n.', zh: '时间表；日程',
+    more: 'on schedule 按时。ahead of schedule 提前，behind schedule 落后于计划。',
+    forms: ['schedules'],
+    example: 'The ferry runs on a different schedule in winter.',
+    translation: '这班渡轮冬季按另一份时间表运行。',
+    wrong: ['航线', '票价标准'],
+    choicesEn: ['a timetable', 'a travel route', 'a list of fares']
+  },
+  delay: {
+    uk: 'dɪˈleɪ', us: 'dɪˈleɪ', pos: 'v.', zh: '推迟；延迟',
+    more: 'delay doing something 推迟做某事。也可作名词，如 a short delay 短暂的延误。',
+    forms: ['delays', 'delayed', 'delaying'],
+    example: 'They delayed the concert by an hour.',
+    translation: '他们把音乐会推迟了一个小时。',
+    wrong: ['提前', '延长'],
+    choicesEn: ['move to a later time', 'move to an earlier time', 'make last longer']
+  },
+  support: {
+    uk: 'səˈpɔːt', us: 'səˈpɔːrt', pos: 'v.', zh: '支持',
+    more: 'support an idea 支持一个想法。也可作名词，如 public support 公众支持。',
+    forms: ['supports', 'supported', 'supporting'],
+    example: 'Most parents supported the new lunch plan.',
+    translation: '大多数家长支持新的午餐计划。',
+    wrong: ['质疑', '修改'],
+    choicesEn: ['back an idea', 'question an idea', 'change an idea']
+  }
+};
+</script><script>// Short contextual glosses for the story, replies and review sentences.
+// Keys are lowercase with straight apostrophes. These words do not add study targets.
+window.EXTRA = {
+  a: '一个；一位，放在单数名词前',
+  about: '关于；有关',
+  access: '查阅权限',
+  across: '从一边到另一边',
+  add: '加上；补充',
+  address: '地址',
+  afternoon: '下午',
+  again: '再一次',
+  age: '年龄；某一年龄段',
+  agenda: '会议议程',
+  agreed: '同意了；表示赞同',
+  all: '全部；所有的',
+  an: '一个，放在元音音素前',
+  and: '和；并且',
+  anyone: '任何人',
+  are: '是；处于，be 的现在式',
+  arms: '双臂；怀抱',
+  around: '转过来，turn around 指转向另一面',
+  artist: '画这幅画的人；画师',
+  as: 'the same as 表示和……一样',
+  ask: '询问；请某人做某事',
+  asked: '问过；曾请某人做某事',
+  assistant: '助理',
+  at: '在某处或某时；look at 指看',
+  "author's": '作者的',
+
+  back: '背面；背部；作动词也可表示支持',
+  bad: '有问题的；不好的',
+  be: '是；在；处于某种状态',
+  been: 'be 的过去分词，常跟在 has 或 have 后',
+  before: '在……之前',
+  began: '开始了，begin 的过去式',
+  blank: '空白的',
+  blind: '不透露身份的，blind review 指匿名评审',
+  bold: '大胆的；醒目的',
+  book: '书',
+  boss: '上司；老板',
+  both: '两者都',
+  bus: '大巴；公共汽车',
+  but: '但是；不过',
+  by: '不迟于；相差；side by side 指并排',
+
+  caf: 'café，咖啡馆',
+  café: '咖啡馆',
+  cafe: '咖啡馆',
+  can: '能；可以',
+  card: '卡片；library card 指借书证',
+  caught: '接住了，catch 的过去式',
+  chances: '机会',
+  change: '改变；修改',
+  changed: '改变了；修改了',
+  check: '查看；核对',
+  checked: '查过了；核对过了',
+  choose: '选择；决定',
+  choosing: '选择，choose 的 -ing 形式',
+  chose: '选了，choose 的过去式',
+  city: '城市；这里指市政府',
+  clearer: '更清楚的',
+  client: '客户；委托方',
+  club: '俱乐部；社团',
+  coach: '教练',
+  coffee: '咖啡',
+  "coffee's": 'coffee is 的缩写。Coffee’s on me 指咖啡我请。',
+  collected: '收集了；收取了',
+  column: '表格中的一栏；一列',
+  concert: '音乐会',
+  conference: '会议；conference room 指会议室',
+  correction: '更正；更正通知',
+  could: '能否，用来礼貌地提出请求',
+  create: '创作；制作',
+  creative: '创意的；有创造力的',
+  cup: '杯子；一杯',
+  current: '当前的；最新的',
+
+  "daughter's": '女儿的；my daughter’s age 指和我女儿差不多年纪',
+  days: '日子；天',
+  desk: '办公桌；front desk 指前台',
+  did: 'do 的过去式，常用来询问过去的事',
+  "didn't": 'did not 的缩写，表示过去没有做某事',
+  different: '不同的',
+  dim: '变暗；调暗',
+  does: 'do 的第三人称单数形式，这里用于提问',
+  "doesn't": 'does not 的缩写，表示不做或不会',
+  "don't": 'do not 的缩写，这里指别、不要',
+  down: '向下；put down 指放下',
+  draw: '画；绘制',
+  drawing: '画作；图画',
+  drawings: '画作，drawing 的复数',
+  drew: '画了，draw 的过去式',
+  dropped: '掉了；没接住',
+  dust: '细屑；eraser dust 指橡皮屑',
+
+  edit: '编辑；修改，edit log 指修改记录',
+  eight: '八',
+  emergency: '紧急情况；应急的',
+  end: '结尾；末尾',
+  enjoy: '享用；Enjoy! 表示请慢用',
+  entrance: '入口',
+  erased: '擦掉的；已抹去的',
+  eraser: '橡皮擦',
+  even: '甚至；连……也',
+  every: '每一个',
+  everyone: '每个人；大家',
+  everything: '一切；所有东西',
+  exactly: '完全；确切地；单独用时指正是如此',
+  explain: '解释；说明',
+
+  feeling: '感觉；feeling like 指觉得好像',
+  ferry: '渡轮',
+  file: '文件；on file 指存档在案',
+  files: '文件，file 的复数',
+  first: '第一；最先',
+  fishing: '捕鱼的；fishing village 指渔村',
+  floats: '漂浮着',
+  font: '字体',
+  food: '食物；street food 指街头小吃',
+  for: '为了；给；长达一段时间',
+  form: '表格；形式；形态',
+  found: '找到了，find 的过去式',
+  free: '免费的',
+  friday: '星期五',
+  "friday's": '星期五的',
+  from: '从；来自',
+  full: '全部的；充分的',
+  fund: '出资；资助',
+
+  gave: '给了，give 的过去式',
+  get: '得到；使变得，get something right 指把某事弄对',
+  give: '给；给予',
+  giving: '给；让出',
+  go: '去；go live 指正式上线',
+  got: '得到了；收到了；Got it 表示我懂了、想起来了',
+  grew: '成长，grew up 指长大',
+  ground: '地面',
+  guess: '猜；猜一猜',
+
+  had: '有过；had no idea 指当时完全不知道',
+  halfway: '到一半；halfway around 指转半圈',
+  hand: '手；作动词指递给',
+  handwriting: '笔迹；手写的字',
+  handwritten: '手写的；handwritten font 指手写体',
+  has: '有；与过去分词连用可表示已经',
+  have: '有；已经；have to 指必须',
+  he: '他',
+  hear: '听；hear from someone 指听某人说或收到某人消息',
+  her: '她；她的',
+  here: '这里；在这里',
+  "here's": 'here is 的缩写，表示这就是……',
+  him: '他，作宾语',
+  hire: '雇用；new hire 指新入职的人',
+  hiring: '招聘；录用',
+  history: '历史；历次记录',
+  hit: '碰到；hit the ground 指落到地上',
+  home: '家；回家',
+  hospital: '医院',
+  hotel: '酒店',
+  hour: '小时',
+  how: '如何；怎样',
+  hr: '人力资源部，Human Resources 的缩写',
+
+  i: '我',
+  "i'd": '这里是 I would 的缩写，I’d like 表示我想',
+  "i'll": 'I will 的缩写，我会……',
+  "i'm": 'I am 的缩写，我是……',
+  idea: '想法；创意；have no idea 指完全不知道',
+  if: '如果',
+  illustrations: '插画；插图',
+  imported: '导入了',
+  in: '在……里；用某种方式',
+  included: '包括在内的',
+  insisted: '坚持要求',
+  instead: 'instead of 指代替某个做法或选择',
+  interview: '面试',
+  into: '进入；到……里面',
+  is: '是；在；与 -ing 连用表示正在',
+  island: '岛；岛上的',
+  "isn't": 'is not 的缩写，表示不是',
+  it: '它；这件事',
+  "it's": '这里是 it is 的缩写，表示它是、这是',
+  its: '它的',
+
+  job: '工作；职位',
+  just: '只；仅仅；刚刚',
+  keep: '保留；保持',
+  kept: '保留了，keep 的过去式',
+  knew: '当时知道，know 的过去式',
+  know: '知道；了解',
+
+  labels: '标签',
+  land: '落下；落在某处',
+  lands: '落在；落到',
+  last: '最后的；上一个；作动词表示持续',
+  later: '稍后；晚一些',
+  launch: '发布；上线',
+  lead: '带领；负责；project lead 指项目负责人',
+  let: '让；允许',
+  library: '图书馆',
+  lifts: '举起；托起',
+  lights: '灯光',
+  like: '像；would like 表示想要',
+  line: '一行字；一条线',
+  list: '列出；清单；a list of 指一份……清单',
+  little: '小的；小小的',
+  live: 'go live 表示上线发布，读作 /laɪv/',
+  log: '日志；操作记录',
+  look: '看；查看',
+  looked: '看过，looked at 指查看过',
+  looks: '看起来；looks like 指看起来像',
+  lunch: '午餐',
+
+  m: 'p.m. 表示午后，含下午和晚上',
+  made: '制作了；使得',
+  manager: '经理；主管',
+  mark: '痕迹；记号',
+  me: '我，作宾语',
+  meals: '饭菜；餐食',
+  mean: '意思是；指的是',
+  meet: '见面；集合',
+  meeting: '会议',
+  message: '消息；留言',
+  minutes: '分钟',
+  missed: '错过了；没接住',
+  missing: '缺少的；不见了的',
+  monday: '星期一',
+  "monday's": '星期一的',
+  more: '更多；更加',
+  morning: '早晨；上午',
+  most: '大多数的',
+  move: '搬家；移动；也可指调整时间',
+  ms: '女士，放在姓氏前的称呼',
+  museum: '博物馆',
+  my: '我的',
+  myself: '我自己；我亲自',
+
+  name: '姓名；作动词指说出名字',
+  necessary: '必要的；if necessary 指如有必要',
+  need: '需要',
+  needed: '所需的；if needed 指如有必要',
+  new: '新的；新来的',
+  next: '下一个；next to 指紧挨着',
+  night: '夜晚；晚上',
+  no: '没有；毫无',
+  noon: '中午十二点',
+  not: '不；没有',
+  notes: '笔记；take notes 指做记录',
+  notice: '注意到；察觉',
+  novel: '小说',
+  now: '现在',
+  nurses: '护士',
+
+  of: '……的；属于……的',
+  offers: '提供',
+  ok: '没关系；好的',
+  old: '以前的；旧的',
+  on: '在……上；在某一天；on me 指我请客',
+  one: '一；一个；某一个',
+  online: '在网上',
+  only: '只有；唯一的',
+  open: '打开；开着的',
+  original: '最初的；原始的；原创的',
+  other: '其他的；另一边的',
+  our: '我们的',
+  out: '向外；take out 指取出',
+  over: '超过；覆盖在……上',
+  own: '自己的；on my own 指独自',
+
+  p: 'p.m. 表示午后，含下午和晚上',
+  page: '页',
+  pages: '页，page 的复数',
+  paid: '付了钱，paid for 指为……买单',
+  paper: '纸；纸制的',
+  parents: '父母；家长',
+  park: '公园',
+  part: '部分；part of 指……的一部分',
+  pdf: '一种能保留原排版的文档格式',
+  people: '人们；大家',
+  person: '人；个人',
+  phone: '手机；电话',
+  photo: '照片',
+  photos: '照片，photo 的复数',
+  picture: '图片；图画',
+  pinned: '置顶的；固定的',
+  place: '位置；落脚处',
+  plan: '计划；方案',
+  playing: '播放；放映',
+  please: '请',
+  pops: 'pops up 指突然弹出',
+  portfolios: '作品集，portfolio 的复数',
+  prefer: '更喜欢',
+  present: '展示；介绍；讲解',
+  presenter: '主讲人；介绍方案的人',
+  print: '打印；印刷',
+  printer: '印刷方；也可指打印机',
+  probation: '试用期，on probation 指处于试用期',
+  put: '放；摆放；put down 指放下',
+  puts: '放；摆放',
+
+  question: '问题；作动词表示质疑',
+  raise: '举起，raise your hand 指举手',
+  reads: '写着；内容是',
+  reason: '原因；理由',
+  record: '记录；档案',
+  records: '记录；档案资料',
+  refund: '退款',
+  refused: '拒绝了',
+  remember: '记得；记住',
+  remembered: '记得；回想起了',
+  remote: '遥控器；这里指演示笔',
+  removed: '移除了；删掉了',
+  reporter: '记者',
+  reserved: '预留的；已留出的',
+  residents: '居民',
+  results: '结果；成绩',
+  review: '查阅；评审',
+  right: '正确的；句末 right? 指对吗',
+  room: '房间',
+  runs: '运行；按某时间表运营',
+
+  same: '相同的；同一个',
+  sample: '样品；样杯',
+  saved: '留出了；保留了',
+  saw: '看见了，see 的过去式',
+  says: '说；上面写着',
+  school: '学校',
+  second: '第二个；也可指一秒',
+  seconds: '秒',
+  see: '看；查看',
+  send: '发送；寄出',
+  sent: '发送了；寄出了',
+  seven: '七',
+  share: '共用；共享',
+  she: '她',
+  shortlisted: '入围的；进了候选名单的',
+  should: '应该；应当',
+  show: '表明；展示',
+  shows: '显示；说明',
+  side: '一面；side by side 指并排',
+  sides: '面；both sides 指两面',
+  sky: '天空',
+  slide: '幻灯片；投影片',
+  slides: '幻灯片；作动词指轻轻推过去',
+  small: '小的',
+  so: '所以；那么',
+  some: '有些；一些',
+  someone: '有人；某人',
+  song: '歌曲',
+  speak: '说话；speak up 指主动发言',
+  star: '星星',
+  start: '开始；比 star 多一个字母 t',
+  started: '开始了；started with 指从……开始',
+  stick: 'stick to 指坚持做、只管做',
+  still: '仍然；还',
+  stop: '停下',
+  straight: '直接地；径直地',
+  street: '街道；街头的',
+  sunday: '星期日',
+  supplied: '提供了；供应了',
+  sure: '确定的；Not sure 指不太确定；单独用也表示当然可以',
+
+  t: '字母 t，这里指 start 的末尾字母',
+  table: '桌子；会议桌',
+  take: '拿；take notes 做记录，take out 取出',
+  taking: 'taking notes 指做记录',
+  tang: '唐女士的姓，指唐岚',
+  team: '队伍；团队',
+  template: '模板',
+  tessa: '许棠的英文名',
+  thank: '感谢；a thank-you 指一句致谢',
+  thanks: '谢谢；thanks for 指感谢……',
+  that: '那个；那件事；也可引出从句',
+  "that's": 'that is 的缩写，那就是……',
+  the: '定冠词，指特定的人或事物',
+  theatre: '剧院',
+  their: '他们的；也可指某个人的',
+  them: '他们；她们；它们',
+  then: '然后；接着',
+  there: '那里；放在 be 前也可表示有',
+  "there'll": 'there will 的缩写，there’ll be 指将会有',
+  "there's": 'there is 的缩写，表示有……',
+  these: '这些',
+  they: '他们；她们；它们',
+  thirty: '三十',
+  this: '这个；这件事',
+  those: '那些',
+  thought: '以为；当时认为',
+  three: '三',
+  time: '时间',
+  tiny: '极小的；细微的',
+  to: '到；向；也可接动词原形表示目的',
+  today: '今天',
+  "today's": '今天的',
+  tomorrow: '明天',
+  too: '也；同样',
+  took: '带去了，take 的过去式',
+  top: '最上方；开头',
+  tossing: '向上抛；抛起来',
+  tours: '游览活动；游览路线',
+  travellers: '旅行者；游客',
+  trip: '旅行；出行',
+  turn: '转动；转向',
+  two: '二；两个',
+  type: '打字；键入',
+  typed: '打了字；typed over 指用打字覆盖原文',
+
+  up: '向上；speak up 发言，pop up 弹出，grow up 长大',
+  us: '我们，作宾语',
+  use: '使用',
+  used: '用过；使用了',
+  village: '村庄',
+  vote: '投票；vote for 指投票支持',
+  voted: '投了票',
+  wait: '等等；等一下',
+  waiting: '正在等候',
+  want: '想要；希望',
+  wanted: '当时想要；希望',
+  wants: '想要；希望',
+  was: '是；过去处于某种状态',
+  we: '我们',
+  "we'll": 'we will 的缩写，我们会……',
+  wedding: '婚礼',
+  week: '星期；一周',
+  welcome: '欢迎',
+  were: '当时是，be 的过去式',
+  whale: '鲸鱼',
+  whales: '鲸鱼，whale 的复数',
+  what: '什么；哪件事',
+  when: '当……的时候；什么时候',
+  where: '哪里；在什么地方',
+  who: '谁；也可指前面提到的人',
+  whose: '谁的',
+  why: '为什么',
+  will: '将会',
+  win: '胜利；获胜',
+  winter: '冬季',
+  with: '与；用；带有',
+  withdrawn: '撤回了，withdraw 的过去分词',
+  "won't": 'will not 的缩写，不会……',
+  work: '作品；工作',
+  would: '表示意愿；would like 指想要',
+  wrote: '写了，write 的过去式',
+  year: '年；年度',
+  yellow: '黄色的',
+  yes: '是的；对',
+  yesterday: '昨天',
+  you: '你；你们',
+  "you'll": 'you will 的缩写，你会……',
+  "you're": 'you are 的缩写，你是、你正在……',
+  young: '年轻的',
+  your: '你的；你们的',
+  zhou: '周主管的姓，指周恺',
+  zoom: 'zoom in 指放大画面',
+
+  // Additional terms from the expandable usage notes.
+  ahead: '在前面；ahead of schedule 指提前',
+  behind: '在后面；behind schedule 指落后于计划',
+  building: '建筑；建筑用的',
+  cite: '引用；注明出处',
+  company: '公司',
+  do: '做；执行',
+  doing: '做，do 的 -ing 形式',
+  earlier: '更早的；提前',
+  events: '事情；发生的事',
+  example: '例子',
+  final: '最终的',
+  goods: '商品；货物',
+  logo: '标志；标识',
+  marriage: '婚姻；marriage proposal 指求婚',
+  member: '成员；一员',
+  music: '音乐',
+  piece: '一件；a piece of evidence 指一条证据',
+  public: '公众；公开的；make public 指公布',
+  reliable: '可靠的',
+  rights: '权利；权益',
+  sales: '销售',
+  senior: '高级的；资深的',
+  short: '短暂的；简短的',
+  solid: '可靠的；确凿的',
+  something: '某事；某样东西',
+  special: '特别的',
+  submit: '提交；递交',
+  volunteers: '志愿者',
+  wide: '广泛的'
+};
+Object.assign(window.EXTRA,{catches:'接住',pitch:'提案陈述',hours:'小时',before:'在……之前',two:'两个'});
+Object.assign(window.EXTRA,{purpose:'目的。on purpose 表示故意地', "here's":'这就是；给你'});
+Object.assign(window.EXTRA,{mr:'先生',help:'帮忙；帮助',cancel:'取消',compared:'对比了；核对了'});
+// English response options, evidence titles, self-ratings and meaning choices.
+Object.assign(window.EXTRA, {
+  accuracy: '准确性；准确程度',
+  ad: '广告，advertisement 的简写',
+  album: '音乐专辑；相册',
+  am: '时间后的 am 表示上午',
+  association: '协会；社团',
+  attract: '吸引；引起',
+  award: '奖项；奖品',
+  believe: '相信；认为是真的',
+  branch: '分支；branch office 指分公司',
+  buys: '购买，buy 的第三人称单数',
+  call: '打电话；联系',
+  cash: '现金',
+  charge: 'in charge 表示负责、掌管',
+  choice: '选择；选定',
+  clear: '清楚的；明确的',
+  colour: '颜色，英式拼法',
+  confidence: '信心；自信',
+  cover: '封面；外封',
+  depend: 'depend on 指依赖、依靠',
+  easy: '容易的；不费力的',
+  editor: '编辑',
+  employees: '雇员；职工',
+  event: '活动；事件',
+  exact: '精确的；确切的',
+  facts: '事实；真实情况',
+  fares: '车费；船票等交通票价',
+  fees: '收费；费用',
+  fill: '填满；fill orders 指按订单供货',
+  floor: '楼层；地板',
+  forgot: '忘记了，forget 的过去式',
+  formal: '正式的；正规的',
+  front: '前面的；front desk 指前台',
+  given: '给出的；be given 指被交付',
+  good: '好的；出色的',
+  guarantees: '担保；保证',
+  guest: '宾客；住客',
+  guests: '宾客；酒店住客',
+  happen: '发生',
+  happened: '发生了',
+  hidden: '隐藏的；不公开的',
+  holiday: '假期；休假',
+  information: '信息；资料',
+  inspect: '检查；仔细查看',
+  inspiration: '灵感；启发',
+  interest: '兴趣；关注',
+  invitation: '邀请；请柬',
+  life: '一生；working life 指职业生涯',
+  limits: '限制；界限',
+  loan: '贷款；借款',
+  location: '地点；位置',
+  longer: '更久；更长时间',
+  make: '制作；使某物变得……；提出请求',
+  makes: '制作；生产',
+  mistakes: '错误；差错',
+  money: '钱；资金',
+  news: '新闻；消息',
+  office: '办公室；办事处',
+  orders: '订单；订货要求',
+  organise: '安排；组织，英式拼法',
+  others: '其他人；别人',
+  particular: '特定的；某一种的',
+  period: '一段时间；时期',
+  personal: '个人的；私人的',
+  phrase: '短语；简短的说法',
+  planned: '计划好的；有安排的',
+  pm: '时间后的 pm 表示午后，含下午和晚上',
+  point: '要点；straight to the point 指直截了当',
+  presentation: '演示；汇报；演示文稿',
+  prize: '奖品；cash prize 指奖金',
+  provider: '提供者；供应者',
+  publisher: '出版商；出版社',
+  recognition: '认可；肯定',
+  renew: '续期；续用',
+  request: '请求；正式申请',
+  route: '路线；航线',
+  sealed: '密封的；封存的',
+  sells: '卖；销售',
+  set: '设置；规定',
+  spark: '火花；a spark of inspiration 指一闪而过的灵感',
+  speaking: '说话；speaking for 指代表……发言',
+  spend: '花费；使用钱款',
+  sponsor: '赞助人；赞助方',
+  suggested: '提出的；建议的',
+  suppliers: '供应商；供货方',
+  task: '任务；工作',
+  things: '东西；物品',
+  timetable: '时间表；时刻表',
+  title: '标题；歌名',
+  train: '训练；培训',
+  training: '培训；训练',
+  transfer: '调动；调派',
+  translator: '译者；翻译人员',
+  travel: '旅行；出行',
+  trial: '试用；trial period 指试用期',
+  trophy: '奖杯',
+  unit: '单位；组织的一部分',
+  workers: '工作者；雇员',
+  working: '工作的；与职业有关的',
+  writer: '作家；撰写者'
+});
+Object.assign(window.EXTRA,{
+ chance:'机会',argue:'争论',uses:'使用',automatically:'自动地',"we're":'我们正在；we are 的缩写',running:'running late 指时间来不及了',late:'迟；晚',fields:'多栏信息，字段',opens:'打开',manual:'手动的',followed:'followed by 指后面紧跟着',"zhou's":'周恺的',employee:'员工',id:'身份编号；这里指工号',lists:'列出；注明',field:'表格中的一栏',his:'他的',stayed:'一直保持',already:'已经',listed:'被列为',delete:'删除',trust:'信任',going:'be going to 表示打算',after:'在……之后',signed:'签了字；签署了合同',"artist's":'创作者的',closes:'合上',laptop:'笔记本电脑',waits:'等待',stares:'盯着看',screen:'屏幕',lets:'lets go of 指松开',artwork:'插画；美术作品',goes:'goes to 在此指归属于',received:'收到',written:'书面的',warning:'警告',removing:'移除；删除',leads:'领导；负责',coordinate:'协调',directly:'直接地',correct:'更正',said:'说过',scratch:'from scratch 指从头开始',false:'不属实的；错误的',himself:'他本人',leave:'离开',sends:'发送',finished:'完成的',"let's":'让我们',add:'补充；添加',them:'它们；他们',yourself:'你自己',receives:'收到',five:'五', am:'上午', pm:'下午', presentation:'演示；提案展示',out:'向外；send out 指发出',on:'在……上；在某一天'
+});
+</script><script>// The common trail is identical on every route. Replies rejoin it after one message.
+(() => {
+const m=(who,zh,en='',soft=false)=>({who,zh,en,soft});
+const n=(z,e)=>m('n',z,e,true), h=(z,e,face=0)=>({...m('me',z,e,true),face});
+const a=(z,e,s)=>m('a',z,e,s), b=(z,e,s)=>m('b',z,e,s), c=(z,e,s)=>m('c',z,e,s);
+const pickTitle={agenda:'Meeting agenda · 9:30–10:30',first:'Interview file · Friday, 9:16 pm',slide:'Presentation · Page 7',edit:'Version history · Monday, 8:14 am'};
+const f=(id,title,zh,en,ico='FileText')=>({...m('file',zh,en),title,id,ico,pickTitle:pickTitle[id]});
+const go=(name,zh)=>({type:'go',name,zh});
+const opt=(label,reply,eng,zh=label)=>({label,reply,eng,zh});
+const ask=(q,options,face=1)=>({type:'ask',q,options,face});
+const quiz=(q,key,ans,options,why)=>({type:'quiz',q,key,ans,options,why,face:1});
+const stop=(name)=>({type:'stop',name});
+const spell=(pool,otherwise)=>({type:'spell',pool,otherwise});
+const at=(ch,time,title,ms,task)=>({ch,time,title,ms,task});
+window.parts=[
+ ['第七页的鲸鱼','创意部的第一场晨会','Coffee','09:04'],
+ ['是谁改了署名','从面试邮件查到版本记录','Files','09:39'],
+ ['留给我的三分钟','带着原稿回到会议桌','MessageSquareText','10:06']
+];
+window.people={a:['许棠','项目协调','棠'],b:['周恺','创意主管','周'],c:['唐岚','客户代表','唐'],me:['我','内心','我']};
+window.STORY=[
+at(0,'09:04','创意部 · 第一天',[
+n('你刚坐下，隔壁工位就伸来一只纸杯。杯子上，一头小鲸鱼正把一颗黄星星顶上天。','A paper cup lands on your desk. A little whale is tossing a yellow star into the sky.'),
+a('我叫许棠。你创意生涯的第一杯免费咖啡，趁热。','I’m Tessa. Here’s the first free coffee of your creative career. Enjoy!'),
+h('这头鲸鱼……怎么跟我面试时画的那头一模一样？','Wait. That looks exactly like the whale I drew for my interview.',1),
+f('welcome','人事邮件 · 周一 08:45','欢迎加入创意部！新员工请于九点半到小会议室报到。','Welcome to the creative department! New staff should meet in the small conference room at 9:30.','Mail'),
+a('招聘你的时候，我们看了三十多份作品。你猜最后是谁给你投了票？','We looked at over thirty portfolios to recruit you. Guess who voted for you?')
+],ask('你更想先问什么？',[
+opt('先问杯子，「这是哪儿买的？」',a('买不到，今早刚送到的样品。主管让我拿给新来的设计助理。','It’s a sample. Our manager wanted the new design assistant to have one.',true),'Where did you get the cup?','你从哪儿拿到这个杯子的？'),
+opt('「是你给我投的票？」',a('我是负责收件的，没投票权。不过面试那天，只有你让我把纸杯转了个面。','I only collected the files. But you were the only one who asked me to turn a cup around.',true),'Did you vote for me?','是你给我投的票吗？')
+])),
+at(0,'09:12','入职群 · 鲸喜咖啡',[
+n('你把杯子转了半圈。背面空空的。工作群里跳出一条置顶消息。','You turn the cup halfway around. The back is blank. A pinned message pops up.'),
+b('我负责鲸喜咖啡项目。你今天的任务是做会议记录。','I lead the coffee project. Your assignment today is to take notes.'),
+a('你申请这个职位时，面试任务是给纸杯画画，对吗？','When you applied for this job, your interview assignment was to draw on a cup, right?'),
+h('对。我把画做成八页的 PDF，周五晚上发了出去。','Yes. I sent all eight pages of my drawings on Friday night.'),
+f('agenda','晨会议程 · 09:30 — 10:30','项目主管是周恺，查阅文件的联系人是许棠。请在会前安排查阅，最后三分钟已预留。','Project lead: Zhou. File review contact: Tessa. Please arrange a review before the meeting. The last three minutes are reserved.','CalendarDays')
+],quiz('你要看原始文件，该怎么发消息？','contact',1,[
+opt('请周主管给我发一份。',a('找我就好。议程上写的联系人是我。','I’m the contact on the agenda. I can arrange it.'),'Mr Zhou, could you send me the file?'),
+opt('许棠，能帮我安排查阅吗？',a('可以，查阅权限刚给你开了。记得看最后那一栏。','Sure. You have access now. Check the last column.'),'Tessa, could you help me review the file?'),
+opt('麻烦人事安排一下。',a('人事只管招聘。这个项目的联系人是我。','HR recruits new staff. I’m the contact for this project.'),'Could HR arrange a file review for me?')
+],'contact 在这里指联系人。许棠负责安排文件查阅。')),
+at(0,'09:30','小会议室 · 投影亮起',[
+n('主管把灯调暗。你打开会议纪要，敲下自己的名字。下一秒，你停住了。','The lights dim. You type your name at the top of the notes, then stop.'),
+b('这是我上周独立做完的杯子。我从一张白纸开始，没用别人的画。','I made this cup on my own last week. I started with a blank page.',true),
+f('slide','投影 · 第 7 页','画面里，鲸鱼顶着星星。右下角一行仿铅笔字写着「给今天没接住星星的人」。','A whale lifts a star. In a handwritten font, it says, “For anyone who missed a star today.”','Image'),
+h('字体换了，那点涂改却还在。那天我把 star 写成了 start，擦掉的 t 还留着一小横。','I wrote “start” instead of “star” that night. Even the tiny line from the erased t is still there.',2),
+c('周先生，那颗星星接下来落在哪儿？','So, where does the star land?',true),
+b('没有接下来。这就是最后一页。','It doesn’t. That’s the last page.',true)
+],ask('你有第八页。现在要怎么做？',[
+opt('在群里问，「确定只有七页？」',b('我做的文件我知道。你先把会议记录做好。','I know my own file. Please stick to taking notes.',true),'Are you sure there are only seven pages?','大家确定只有七页吗？'),
+opt('私聊许棠，「我交的是八页。」',a('我记得，你当时特意嘱咐我一定要打开最后一页。','I remember. You asked me to open the last page.',true),'Tessa, I sent eight pages.','许棠，我发过去的是八页。')
+],2)),
+at(0,'09:36','许棠 · 私聊',[
+a('我刚查过。三十多人申请，这个部门却只招了一名新员工。就是你。','Over thirty people applied. This department recruited just one new staff member. You.'),
+a('投你票的人是周主管。他说今天缺个做记录的，坚持让你到岗。','Zhou voted for you. He insisted you start today.',true),
+h('他知道我画过这张图，还特意叫我来做会议记录？','He knew I drew it. Why ask me to take notes at this meeting?',1),
+a('先别关议程。最后三分钟我不打算让给他。','Keep the agenda open. I’m not giving him those last three minutes.',true)
+],stop('查收面试原稿')),
+at(1,'09:39','工作邮箱 · 已发送',[
+f('first','上周五 21:16 · 面试原件','提案《给星星一个落点》，共八页。作者为你。附件包含纸杯正反两面的设计。','Proposal · A Place for a Star. Eight pages. Author: {name}. The design shows both sides of the cup.','Paperclip'),
+a('你当时的提案为什么选了一只鲸鱼？','What made you choose a whale for your proposal?'),
+h('每天在这家店等咖啡的人，都在回工作消息。我想让他们把手机放下三秒，转一下杯子。','Everyone in that café was on their phone. I wanted them to put it down for three seconds and turn the cup.'),
+f('brief','面试题 · 摘录','做一个能吸引年轻消费者的设计。请写出一个具体细节，说明它会让人做什么。','Create a design that will appeal to young consumers. Give one specific detail about how people will use it.','ClipboardList')
+],ask('该从哪里查起？',[
+opt('先问许棠，谁看过面试材料。',a('人事星期五就转给了周主管。邮件的转发时间是晚上九点二十。','HR sent your work to Zhou at 9:20 on Friday night.',true),'Tessa, who saw my work first?','许棠，谁最先看到我的作品？'),
+opt('先核对投影上那一行小字。',n('你放大原图。第七页的 t 留了一小横，连旁边的橡皮屑都和投影上一样。','You zoom in. The same tiny line and even the same eraser dust are on both pages.'),'Let me check that line again.','让我再核对一遍那行小字。')
+])),
+at(1,'09:46','共享文件 · 两份记录',[
+a('我把项目的素材来源查出来了。别看文件名，点开版本记录。','I found the source of the project material. Look at the version history.'),
+f('trace','周一 08:12 · 导入记录','素材来源为周五 21:16 的面试附件。周恺导入了全部八页。','Source material: Friday’s interview file, sent at 9:16 p.m. Zhou imported all eight pages.','FileClock'),
+f('edit','周一 08:14 · 版本记录','版本 2。周恺将作者从你改成了周恺，删除了第八页。','Version 2. Zhou changed the author from {name} to Zhou and removed page eight.','FilePenLine'),
+b('只是用了张现成的模板。消费者不会在意这些细节。','It was only a template. Consumers won’t notice those details.'),
+h('他说自己从白纸画起，现在又说用了模板。可我得拿出能证明署名被改过的东西。','First a blank page, now a template. I need to show exactly whose name was changed.',3)
+],{type:'proof',q:'选出两份材料，证明原稿归你、署名后来被改。',pool:['agenda','first','slide','edit'],ans:['first','edit'],face:1}),
+at(1,'09:51','会议间歇 · 主管私聊',[
+b('我用你的稿子，是在给你机会。你还在试用期，非得当着客户的面争这个名字？','I gave your work a chance. You’re still on probation. Do we have to argue about this in front of the client?',true),
+a('他说自己改了一个很具体的细节。猜猜是什么？','He says he changed one specific detail. Guess what?'),
+n('你翻到第七页。他把那一行铅笔字改成了印刷体，连擦剩的那一横也重新画了一遍。','You check page seven. He typed over your handwriting, then drew the tiny line back in.'),
+h('他以为那一横是设计的一部分。','He thought I drew that line on purpose.',3),
+c('刚刚那张图很吸引我女儿那一代。不过，如果只有正面，为什么还要转杯子？','The design appeals to people my daughter’s age. But why turn a cup with only one picture?')
+],spell([
+['version','I still have the first ',' of the file.','我还留着文件的第一个版本。'],
+['proposal','I sent the ',' on Friday.','我周五就发了提案。'],
+['design','I drew the original ','.','最初的设计是我画的。'],
+['project','I have the original ',' file.','我有这个项目的原始文件。'],
+['source','I can show you the ',' of that drawing.','我能告诉你那幅画的来源。'],
+['material','I kept the original ','.','原始素材我留着。']
+],['我有原稿，我能解释。','I can explain. I have the original file.'])),
+at(1,'09:56','客户发来的照片',[
+c('这张照片是昨天收到的。背面有一行小字，可今天的样杯上没有。','I got this photo yesterday. There’s a line on the back. It’s missing from today’s sample.',true),
+f('photo','周日 16:20 · 样杯背面','杯背上，一只小鲸鱼仰着肚子。铅笔字写着「没关系，我接住了」。','A little whale floats on its back. The line reads, “It’s OK. I caught it.”','Image'),
+h('这正是第八页。主管周一才导入我的文件。那昨天是谁把杯子送到了客户手里？','That’s page eight. Zhou imported my file on Monday. Who sent a cup to the client on Sunday?',2)
+],stop('回到会议桌')),
+at(2,'10:06','小会议室 · 第二轮讨论',[
+a('唐总还在等。管理层要在中午前发布新杯子的照片。时间表在这里。','Ms Tang is waiting. Management wants to publish the photos by noon. Here’s the schedule.'),
+f('plan','发布表 · 当前版本','10:27 原创说明。10:30 更新作者信息。12:00 发布。本次署名仍是周恺。','10:27 · Original idea. 10:30 · Update the name on the file. 12:00 · Publish. Current credit: Zhou.','CalendarDays'),
+b('你现在插话，发布就得往后推。管理层会支持你这么做吗？','If you speak up, we’ll have to delay the launch. Will management support you?'),
+c('我想听真正画这只鲸鱼的人讲完。如果需要，我们可以推迟发布。','I’d like to hear from the artist. We can delay the launch if necessary.')
+],quiz('你要怎样把客户的意思记进会议纪要？','delay',2,[
+opt('必要时可以提前发布。',c('我说的是晚一点也可以。','I mean we can launch later.'),'We can launch earlier if needed.'),
+opt('必要时可以取消发布。',c('杯子还要发，只是时间可以改。','We still want the launch, just later if needed.'),'We can cancel the launch if needed.'),
+opt('必要时可以推迟发布。',c('对。我们还有时间把署名核实清楚。','Exactly. We have time to get the name right.'),'We can launch later if needed.')
+],'delay 是推迟。客户允许晚些发布，计划仍然有效。')),
+at(2,'10:17','会议桌 · 你的证据',[
+h('你把周五的原稿和周一的改名记录摆在一起，举手打开投影。','You put Friday’s file next to Monday’s edit log and raise your hand.',0),
+c('这些证据能说明谁画了它。你希望我们怎么改？','The evidence shows who drew it. What would you like us to change?'),
+b('我们组交给客户的文件，向来只挂负责人的名字。套上模板，系统就自动填了。','Our team uses a template. It puts my name on the file automatically. I’m the team lead.'),
+b('这样吧，我在末页给你加个特别鸣谢。演示笔给我，别耽误大家。','I can thank you on the last slide. Give me the remote. We’re running late.',true),
+a('你把「负责人」和「作者」两栏分开给大家看。我会支持你，记录就是证据。','Show both fields. I’ll support you. The log is your evidence.')
+],ask('怎样让大家看清，署名是怎么变的？',[
+opt('请打开八点十四分的那条修改记录。',n('许棠展开修改详情。操作一栏写着「手动编辑」，下面是周恺的工号。','Tessa opens the log. It says “Manual edit”, followed by Zhou’s employee ID.'),'Please show us the edit at 8:14.'),
+opt('我们先看看八点十二分导入的文件。',n('两栏清清楚楚。「负责人」从一开始就是周恺，「作者」那栏当时还是你的名字。','The file lists Zhou as team lead. Your name is still in the other field.'),'Let’s look at the file from 8:12 first.')
+],1)),
+at(2,'10:22','会议桌 · 两分钟的差别',[
+f('audit','修改详情 · 同一份文件','08:12　负责人为周恺，作者是你。08:14　周恺手动把作者改成了自己。负责人的名字从没变过。','8:12 · Team lead: Zhou. Author: {name}. 8:14 · Zhou typed his own name over {name}. The team lead stayed the same.','FileClock'),
+h('「模板早就把您填进负责人那栏了。两分钟后，您为什么又把我的名字删了？」','“You were already listed as team lead. Why did you delete my name two minutes later?”',1),
+b('……客户知道是新人做的，敢用吗？我想等他们签了再把你加回去。','Would they trust a new hire? I was going to put your name back after they signed.',true),
+c('周先生，周日我们就选中了这只杯子。那时候，我们连作者的名字都不知道。','We chose this cup on Sunday, Mr Zhou. We didn’t even know the artist’s name.',true),
+h('「那就现在改。请把署名还给我。剩下三分钟，我自己讲第八页。」','“Please update the file now. Give me credit for my work. I’ll present page eight myself.”',0),
+n('唐岚合上电脑，等着。周恺盯着投影上自己的名字看了几秒，终于松开演示笔。','Ms Tang closes her laptop and waits. Zhou stares at the screen. Then he lets go of the remote.'),
+f('fixed','更正通知 · 周恺已发至工作群','撤回旧版。提案与插画均由你完成，现由你主讲。时间表已更新。','Full credit for the proposal and artwork goes to {name}. Presenter: {name}. The schedule has been updated.','BadgeCheck')
+],spell([
+['credit','Thank you for giving me ',' for my work.','谢谢你们认可我的贡献。'],
+['evidence','I’ll keep the ',' on file.','我会把证据存档。'],
+['support','Thanks for choosing to ',' me.','谢谢你决定支持我。'],
+['schedule','I have the new ','.','我拿到新时间表了。'],
+['author','I’m the ',' of the proposal.','我是这份提案的作者。'],
+['update','I can ',' the file myself.','我可以自己更新文件。'],
+['publish','We can ',' the photos now.','现在可以发布照片了。']
+],['谢谢大家。我带来了最后一页。','Thank you. Here’s the missing page.'])),
+at(2,'10:27','给星星一个落点',[
+c('我还有一个问题。为什么是两只鲸鱼？','One question. Why two whales?',true),
+n('你没有切到幻灯片。你从包里掏出上周手绘的那只纸杯，星星朝向客户。','Instead of playing the slides, you take out the paper cup you drew on last week.'),
+h('「有些日子，下班回家，会觉得自己什么也没接住。」','“Some days, you go home feeling like you dropped everything.”',0),
+n('你把杯子轻轻转过半圈。星星落进第二头鲸鱼的怀里。','You turn the cup halfway around. The other whale catches the star.'),
+h('「所以我想让买咖啡的人转一下杯子。另一边有人说，没关系，我接住了。」','“Turn your cup and someone on the other side says, ‘It’s OK. I caught it.’”',5),
+c('两面都留。今天就按你的设计发布。下一次提案，也请你来讲。','Keep both sides. We’ll publish the photos today. I’d like you to present the next one, too.'),
+c('许棠还是我们的联系人吧？麻烦她安排下一次会议。','Is Tessa still our contact? Please ask her to arrange our next meeting.')
+],go('Tessa, who sent the cup on Sunday?','许棠，周日那个杯子是谁寄的？')),
+at(2,'10:31','散会后 · 许棠',[
+a('还真不是我寄的。周日是匿名评审。每个入围作品都要打样，印厂直接送到客户那里。','It was a blind review. The printer sent every shortlisted sample straight to the client on Sunday.',true),
+f('post','上周五 21:23 · 许棠的便条','给打样师傅：请翻到第八页。背面也要印，千万别让那颗星星掉在地上。','For the printer: See page eight. Print the back too. Please don’t let that little star hit the ground.','StickyNote'),
+a('今早拿到单面的杯子，我就觉得不对，给原作者留了三分钟。那会儿我还不知道，今天的新人就是原作者。','When I saw the new cup, I saved three minutes for the artist. I had no idea the new hire was the artist.',true),
+h('「所以，早上那杯免费咖啡……」','“So that free coffee this morning…”',1),
+a('是我买的。用的是主管那批印错的杯子。','I paid for the coffee. The boss supplied the bad cup.',true),
+a('你职业生涯的第一场提案只用了三分钟。咖啡倒是喝了两个小时。','The first pitch of your career took three minutes. That coffee took two hours.'),
+f('handover','周五 17:40 · 创意部处理通报','经核实，周恺擅自删除他人署名。公司已向他发出书面警告，撤去他的鲸喜项目负责人职务。后续由许棠协调，你直接向客户提案。','Zhou received a written warning for removing the artist’s name. He no longer leads the coffee team. Tessa will coordinate the work. {name} will present directly to the client.','Mail'),
+b('周一会上我说杯子是我从白纸画起的，这句话不属实。你把这句补进纪要，发一下吧。','I said I drew the cup from scratch. That was false. Please add that to the minutes and send them out.',true),
+h('「周主管，周一的会议记录我已经交了。这封更正，麻烦您自己发。」','“I sent the minutes on Monday. Please send the correction yourself.”',0),
+n('五分钟后，全体参会人都收到了周恺亲自署名的更正邮件。','Five minutes later, everyone at the meeting receives a correction signed by Zhou.'),
+n('下班前，客户发来上线照片。你把它转给许棠，附上一句「下周一那杯我请，两面的。」','Before you leave, the client sends you a photo of the finished cup. You send one to Tessa. “Coffee’s on me next Monday. Both sides included.”')
+],{type:'finish',name:'收好这份署名，查看学习记录'})
+];
+})();
+</script><script>// Additional target senses for world 2. Each English choice matches zh or wrong in order.
+window.HOTLEX = {
+  shift: {
+    uk: 'ʃɪft', us: 'ʃɪft', pos: 'n.', zh: '班次；轮班时段',
+    more: 'work the night shift 上夜班。swap shifts 指和别人换班。',
+    forms: ['shifts'],
+    example: 'My shift at the bakery starts at six.',
+    translation: '我在面包店六点开始当班。',
+    wrong: ['午休时间', '培训课程'],
+    choicesEn: ['a period of work', 'a lunch break', 'a training course']
+  },
+  register: {
+    uk: 'ˈredʒɪstə', us: 'ˈredʒəstɚ', pos: 'v.', zh: '登记；注册',
+    more: 'register a name 登记姓名。register for a class 报名上课。',
+    forms: ['registers', 'registered', 'registering'],
+    example: 'You can register your bike at the campus office.',
+    translation: '你可以到校区办公室登记自行车。',
+    wrong: ['检查', '出售'],
+    choicesEn: ['put on an official list', 'check for damage', 'offer for sale']
+  },
+  confirm: {
+    uk: 'kənˈfɜːm', us: 'kənˈfɝːm', pos: 'v.', zh: '确认；证实',
+    more: 'confirm the date 确认日期。confirm that 后面可以接需要证实的事。',
+    forms: ['confirms', 'confirmed', 'confirming'],
+    example: 'Please confirm the time of your piano lesson.',
+    translation: '请确认你上钢琴课的时间。',
+    wrong: ['更改', '猜测'],
+    choicesEn: ['say that it is correct', 'make a change', 'take a guess']
+  },
+  request: {
+    uk: 'rɪˈkwest', us: 'rɪˈkwest', pos: 'n.', zh: '请求；要求',
+    more: 'make a request 提出请求。at your request 表示应你的要求。',
+    forms: ['requests'],
+    example: 'The radio station received a request for a song.',
+    translation: '电台收到了一条点歌请求。',
+    wrong: ['投诉', '付款'],
+    choicesEn: ['a message asking for something', 'a complaint', 'a payment']
+  },
+  identity: {
+    uk: 'aɪˈdentəti', us: 'aɪˈdent̬ət̬i', pos: 'n.', zh: '身份',
+    more: 'proof of identity 身份证明。check someone’s identity 核实某人的身份。',
+    forms: ['identities'],
+    example: 'The writer kept her identity a secret for years.',
+    translation: '这位作家多年来一直对自己的身份保密。',
+    wrong: ['住址', '年收入'],
+    choicesEn: ['who someone is', 'where someone lives', 'how much someone earns each year']
+  },
+  replace: {
+    uk: 'rɪˈpleɪs', us: 'rɪˈpleɪs', pos: 'v.', zh: '更换；补发',
+    more: 'replace A with B 用 B 替换 A。replace a lost card 补办丢失的卡。',
+    forms: ['replaces', 'replaced', 'replacing'],
+    example: 'The shop replaced my broken headphones.',
+    translation: '商店给我换了一副耳机，原来那副坏了。',
+    wrong: ['修理', '清洁'],
+    choicesEn: ['give a new one instead', 'fix the old one', 'remove the dirt']
+  },
+  available: {
+    uk: 'əˈveɪləbəl', us: 'əˈveɪləbəl', pos: 'adj.', zh: '有空的；可用的',
+    more: 'available now 现在可用。形容人时还可以指有空的。',
+    forms: [],
+    example: 'Is a larger practice room available today?',
+    translation: '今天有大一点的练习室可以用吗？',
+    wrong: ['免费的', '隔音的'],
+    choicesEn: ['ready for use', 'free of cost', 'soundproof']
+  },
+  emergency: {
+    uk: 'ɪˈmɜːdʒənsi', us: 'ɪˈmɝːdʒənsi', pos: 'n.', zh: '紧急情况',
+    more: 'in an emergency 遇到紧急情况时。emergency contact 紧急联系人。',
+    forms: ['emergencies'],
+    example: 'The concert ended early because of a family emergency.',
+    translation: '因为家里出了急事，音乐会提前结束了。',
+    wrong: ['庆祝活动', '旅行计划'],
+    choicesEn: ['a problem needing quick action', 'a celebration', 'a travel plan']
+  },
+  relationship: {
+    uk: 'rɪˈleɪʃənʃɪp', us: 'rɪˈleɪʃənʃɪp', pos: 'n.', zh: '关系；联系',
+    more: 'a close relationship 亲密的关系。the relationship between A and B 指 A 和 B 之间的关系。',
+    forms: ['relationships'],
+    example: 'The film explores the relationship between two sisters.',
+    translation: '这部电影探讨了两姐妹之间的关系。',
+    wrong: ['年龄差', '一次争吵'],
+    choicesEn: ['a connection between people', 'a difference in age', 'a single argument']
+  },
+  recognize: {
+    uk: 'ˈrekəɡnaɪz', us: 'ˈrekəɡnaɪz', pos: 'v.', zh: '认出；辨认出',
+    more: 'recognize someone by their voice 听声音认出某人。英式英语也写作 recognise。',
+    forms: ['recognizes', 'recognized', 'recognizing', 'recognise', 'recognises', 'recognised', 'recognising'],
+    example: 'I recognized my old teacher on the bus.',
+    translation: '我在公交车上认出了以前的老师。',
+    wrong: ['向某人问好', '避开某人'],
+    choicesEn: ['know who someone is', 'say hello to someone', 'stay away from someone']
+  },
+  familiar: {
+    uk: 'fəˈmɪliə', us: 'fəˈmɪlijɚ', pos: 'adj.', zh: '熟悉的',
+    more: 'It looks familiar. 看起来很眼熟。be familiar with 表示熟悉某事物。',
+    forms: [],
+    example: 'The tune sounds familiar, but I can’t name it.',
+    translation: '这段曲子听起来很熟悉，可我说不出它的名字。',
+    wrong: ['悦耳的', '过时的'],
+    choicesEn: ['known from before', 'nice to hear', 'out of fashion']
+  },
+  recall: {
+    uk: 'rɪˈkɔːl', us: 'rɪˈkɑːl', pos: 'v.', zh: '回想起；记起',
+    more: 'recall doing something 记得做过某事。as far as I recall 据我回忆。',
+    forms: ['recalls', 'recalled', 'recalling'],
+    example: 'Can you recall the name of our first boat?',
+    translation: '你还记得我们第一艘船的名字吗？',
+    wrong: ['拼写', '翻译'],
+    choicesEn: ['remember', 'spell', 'translate']
+  },
+  concern: {
+    uk: 'kənˈsɜːn', us: 'kənˈsɝːn', pos: 'n.', zh: '担心；忧虑',
+    more: 'express concern about something 表达对某事的担忧。a major concern 指很让人担心的事。',
+    forms: ['concerns'],
+    example: 'Parents expressed concern about the long school day.',
+    translation: '家长们对孩子每天在校时间太长表示担忧。',
+    wrong: ['赞同', '好奇'],
+    choicesEn: ['worry', 'agreement', 'curiosity']
+  },
+  remind: {
+    uk: 'rɪˈmaɪnd', us: 'rɪˈmaɪnd', pos: 'v.', zh: '使想起；提醒',
+    more: 'remind me of home 让我想起家。remind me to call 提醒我打电话。',
+    forms: ['reminds', 'reminded', 'reminding'],
+    example: 'These old songs remind me of summer camp.',
+    translation: '这些老歌让我想起了夏令营。',
+    wrong: ['让人忘记', '使人怀疑'],
+    choicesEn: ['make someone remember', 'make someone forget', 'make someone doubt']
+  },
+  delivery: {
+    uk: 'dɪˈlɪvəri', us: 'dɪˈlɪvɚi', pos: 'n.', zh: '递送；送货',
+    more: 'home delivery 送货上门。a delivery address 指收货地址。',
+    forms: ['deliveries'],
+    example: 'The furniture store offers free delivery on Fridays.',
+    translation: '这家家具店周五提供免费送货服务。',
+    wrong: ['组装', '维修'],
+    choicesEn: ['bringing goods to you', 'putting parts together', 'fixing broken goods']
+  },
+  location: {
+    uk: 'ləʊˈkeɪʃən', us: 'loʊˈkeɪʃən', pos: 'n.', zh: '位置；地点',
+    more: 'the exact location 确切位置。share your location 分享你所在的位置。',
+    forms: ['locations'],
+    example: 'The map shows the location of each water fountain.',
+    translation: '地图上标出了每个饮水处的位置。',
+    wrong: ['开放时间', '使用方法'],
+    choicesEn: ['where something is', 'when it opens', 'how to use it']
+  },
+  original: {
+    uk: 'əˈrɪdʒənəl', us: 'əˈrɪdʒənəl', pos: 'adj.', zh: '最初的；原来的',
+    more: 'the original plan 最初的计划。形容作品时，original 也可以表示原创的。',
+    forms: [],
+    example: 'We switched back to our original route.',
+    translation: '我们又改回了最初的路线。',
+    wrong: ['最短的', '最安全的'],
+    choicesEn: ['first used', 'shortest', 'safest']
+  },
+  sign: {
+    uk: 'saɪn', us: 'saɪn', pos: 'v.', zh: '签字；签名',
+    more: 'sign a form 在表格上签字。sign for a parcel 签收包裹。',
+    forms: ['signs', 'signed', 'signing'],
+    example: 'The singer signed my ticket after the show.',
+    translation: '演出结束后，歌手在我的票上签了名。',
+    wrong: ['拍照', '撕开'],
+    choicesEn: ['write your name on it', 'take a photo of it', 'tear it apart']
+  },
+  tradition: {
+    uk: 'trəˈdɪʃən', us: 'trəˈdɪʃən', pos: 'n.', zh: '传统；习俗',
+    more: 'a family tradition 家庭传统。keep a tradition alive 让一项传统延续下去。',
+    forms: ['traditions'],
+    example: 'Planting a tree in May is a village tradition.',
+    translation: '五月种树是这个村子的传统。',
+    wrong: ['一条新规定', '一次临时决定'],
+    choicesEn: ['a custom passed down over time', 'a new rule', 'a last-minute decision']
+  },
+  charge: {
+    uk: 'tʃɑːdʒ', us: 'tʃɑːrdʒ', pos: 'n.', zh: '费用；收费',
+    more: 'an extra charge 额外费用。free of charge 表示免费。',
+    forms: ['charges'],
+    example: 'Is there a charge for bringing a bike on the train?',
+    translation: '带自行车上火车需要付费吗？',
+    wrong: ['时间限制', '折扣'],
+    choicesEn: ['a fee to pay', 'a time limit', 'a lower price']
+  },
+  reserve: {
+    uk: 'rɪˈzɜːv', us: 'rɪˈzɝːv', pos: 'v.', zh: '预订；留出',
+    more: 'reserve a seat 预订座位。reserve something for someone 为某人留出某物。',
+    forms: ['reserves', 'reserved', 'reserving'],
+    example: 'Can we reserve a table by the window?',
+    translation: '我们能预订一张靠窗的桌子吗？',
+    wrong: ['移动', '收拾干净'],
+    choicesEn: ['book in advance', 'move to another spot', 'clear and clean']
+  }
+};
+</script><script>// World 2 overrides come first in the lookup; shared meanings stay in EXTRA.
+window.HOTEXTRA = {
+  action: '行动；应对措施',
+  added: '增加了；这里指多订了一份',
+  advance: 'in advance 表示事先、提前',
+  agreement: '同意；赞同',
+  album: '相册；也可指音乐专辑',
+  alive: '活着的；keep a tradition alive 指让传统延续',
+  almost: '差一点；几乎',
+  alone: '独自；单独',
+  always: '总是；每次都',
+  another: '另一个；再一个',
+  any: '任何；疑问句中也可指一些',
+  apart: '分开；tear apart 指撕开',
+  argument: '争吵；争论',
+  as: 'just as 指正当……时；as far as I recall 指据我回忆',
+  asking: '请求；asking for 指请求得到',
+  asks: '询问；asks for 指要求得到',
+  ate: '吃了，eat 的过去式',
+  awake: '醒着的',
+  away: '离开；stay away from 指避开',
+
+  b: '在 replace A with B 中，B 指用来替换 A 的东西',
+  back: '背面；give back 归还，switch back 改回去',
+  badge: '胸牌；工牌',
+  bag: '袋子；包',
+  baker: '烘焙师；这里指做蛋糕的师傅',
+  bakery: '面包店；糕点店',
+  became: '成了，become 的过去式',
+  because: '因为；because of 表示由于',
+  bed: '床',
+  beside: '在……旁边',
+  between: '在……之间',
+  biggest: '最大的；最让人在意的',
+  bike: '自行车',
+  birthday: '生日',
+  biscuits: '饼干，biscuit 的复数',
+  blue: '蓝色；蓝色的',
+  boat: '船；小船',
+  book: '本子；这里指交班本。作动词时指预订。',
+  booking: '预订；booking details 指预订信息',
+  borrowed: '借用了；借来过',
+  box: '盒子',
+  break: '休息时间；a lunch break 指午休',
+  breakfast: '早餐；一份早饭',
+  bringing: '带来；把东西送来',
+  broken: '坏了的；破损的',
+  brought: '带来了，bring 的过去式',
+  brushes: '轻轻擦过；拂过',
+  by: '在……旁边；凭借；相差。by the window 指靠窗。',
+
+  cake: '蛋糕',
+  calling: '打电话给；calling the room 指拨通房间电话',
+  came: '来了；came down 下来了，came in 进来了',
+  camera: '照相机',
+  camp: '营地；summer camp 指夏令营',
+  campus: '校园；校区',
+  "can't": 'cannot 的缩写，不能、没法',
+  candles: '蜡烛，candle 的复数',
+  car: '汽车',
+  card: '卡；key card 指房卡',
+  cards: '卡片；key cards 指房卡',
+  case: '保护套；phone case 指手机壳',
+  celebration: '庆祝活动',
+  chat: '聊天；staff chat 指工作群',
+  check: '核对；查看',
+  choice: '选择',
+  circled: '圈出了；在……周围画了圈',
+  circles: '用笔圈出',
+  class: '课；课程',
+  clean: '打扫；擦干净',
+  clear: '清空；clear a table 指收拾桌上的东西',
+  click: '咔嗒声；轻微的按键声',
+  close: '合上；关闭；形容关系时表示亲密的',
+  closes: '合上；收起，closes the umbrella 指收伞',
+  come: '来；come up 指上来',
+  coming: '过来；coming here 指来这里',
+  complaint: '投诉；抱怨',
+  connection: '联系；关联',
+  copy: '副本；a copy of the photo 指照片的复印件',
+  corner: '角落；拐角',
+  corners: '角；这里指纸张的边角',
+  correct: '正确的；准确的',
+  cost: '费用；free of cost 指免费',
+  could: '可以；可能。Could you…? 是礼貌请求，How could…? 表示怎么可能。',
+  course: '课程',
+  crooked: '歪的；歪歪扭扭的',
+  cross: '交叉；cross-legged 指盘着腿的',
+  crown: '王冠；paper crown 指纸做的皇冠',
+  curiosity: '好奇心',
+  curtains: '窗帘',
+  custom: '习俗；惯例',
+
+  damage: '损坏；损伤',
+  date: '日期；日子',
+  daughter: '女儿',
+  day: '一天；school day 指在校的一天',
+  decision: '决定',
+  desk: '桌子；酒店里的 front desk 指前台',
+  difference: '差别；差距',
+  digits: '数字；three digits 指三位数字',
+  dirt: '污垢；灰尘',
+  do: '做；疑问句开头也可作助动词',
+  door: '门；房门',
+  "don't": 'do not 的缩写，不、别；Why don’t you…? 表示要不你……？',
+  doubt: '怀疑；拿不准',
+  down: '向下；come down 下楼，put down 放下，pass down 传下去',
+  downstairs: '楼下；到楼下',
+
+  each: '每个；每一处',
+  ear: '耳朵',
+  early: '提早；提前',
+  earns: '挣得；赚到',
+  ears: '耳朵，ear 的复数',
+  eating: '吃；吃掉',
+  ended: '结束了',
+  enough: '足够的；充分的',
+  even: '甚至；哪怕。even if 表示即使。',
+  explores: '探讨；探索',
+  express: '表达；表示',
+  expressed: '表达了；表示了',
+  extra: '额外的；另加的',
+
+  faintly: '隐约地；淡淡地',
+  family: '家庭；家人',
+  far: '远；as far as I recall 表示据我回忆',
+  fashion: '时尚；out of fashion 指过时',
+  fault: '过错；责任',
+  favourite: '最喜欢的人或事物；这里指最喜欢的位置',
+  fee: '费用；需要支付的钱',
+  few: '少数；a few minutes 指几分钟',
+  filled: '填了；filled this in 指填写了这项内容',
+  film: '电影',
+  find: '找到；发现',
+  fix: '修理；修好',
+  fixing: '修理；修复',
+  flash: '闪动；闪现',
+  folded: '折起来的；对折的',
+  forget: '忘记；记不得',
+  fountain: '喷泉；water fountain 在这里指饮水处',
+  fridays: '每周五；on Fridays 指在每个星期五',
+  fridge: '冰箱；冷藏柜',
+  furniture: '家具',
+
+  get: '拿到；取得；get a card 指拿到一张卡',
+  gets: '变得；gets upset 指心里着急或难过起来',
+  girl: '女孩；little girl 也可指小女儿',
+  "girl's": '女孩的；小女儿的',
+  give: '给；give someone back something 指把东西归还给某人',
+  goes: '变得；goes quiet 指安静下来',
+  grey: '灰色的，英式拼法',
+  "guest's": '住客的；客人的',
+
+  hang: 'hang on 表示等一下、先别急',
+  headphones: '耳机',
+  hear: '听见；听到',
+  heard: '听见了，hear 的过去式',
+  hello: '你好；喂，电话里的问候语',
+  herself: '她自己；她亲自',
+  hold: '暂存；hold for pickup 指代为保管，等人来取',
+  hurry: '匆忙；in a hurry 指急忙地',
+
+  "i'd": '这里是 I would 的缩写，表示我会……',
+  "i'm": 'I am 的缩写，我是、我在或我正……',
+  "i've": 'I have 的缩写，接过去分词时表示我已经……',
+  id: '身份证件；能证明身份的证件',
+  important: '重要的',
+  in: '在……里面；穿着；sleep in 指比平常晚起',
+  ink: '墨水；字迹',
+  inside: '在里面；在屋里',
+  instead: '作为替代；换成另一个',
+  instructions: '说明；操作指引',
+  into: '进入；turn A into B 表示把 A 变成 B',
+
+  jo: '乔姐，值班经理的英文名',
+  kept: '保留；kept doing 指一直做某事',
+  key: '钥匙；key card 指房卡',
+  knocking: '敲门；敲打',
+  known: '已知的；known from before 指以前就知道的',
+  knows: '知道；认识',
+
+  lan: '岚，林岚的名',
+  larger: '更大的',
+  left: '留下了；遗落了，leave 的过去式',
+  legged: '有……腿的；cross-legged 指盘着腿的',
+  lesson: '课；一节课',
+  lift: '电梯，英式说法',
+  light: '浅色的；light blue 指浅蓝色',
+  limit: '限制；限度',
+  lin: '林，林岚的姓',
+  line: '电话线路；the line goes quiet 指电话那头安静了',
+  lines: '线条；几行字',
+  lives: '居住；住在',
+  lobby: '大堂；酒店门厅',
+  long: '长的；时间久的',
+  look: '看；看起来；look for 寻找，another look 再看一眼',
+  looked: '看起来；looked familiar 指当时看着眼熟',
+  looking: '看；looking for 指正在寻找',
+  lost: '丢失的；找不到的',
+  lower: '更低的',
+
+  made: '做了；made a request 提出了请求，made things worse 把事情弄糟了',
+  major: '主要的；重大的',
+  make: '做；制作；使……变得',
+  manager: '经理；这里指酒店值班经理',
+  map: '地图',
+  matches: '吻合；对得上',
+  may: 'May 指五月',
+  might: '也许；可能会',
+  mine: '我的那个；这里指我的房卡',
+  minute: '分钟；last-minute 指临时的',
+  moment: '片刻；一会儿',
+  most: '大多数；the most important 指最重要的',
+  move: '移动；调整时间',
+  much: '很多；how much 指多少',
+  mum: '妈妈，英式说法',
+
+  needing: '需要……的',
+  neon: '霓虹的；neon lights 指霓虹灯',
+  nervous: '紧张的；不安的',
+  nice: '美好的；nice to hear 指悦耳的',
+  nickname: '小名；昵称',
+  nights: '晚上；住宿时指住几晚',
+  nine: '九；数字 9',
+  ning: '宁，许宁的名',
+  "ning's": '宁的；Xu Ning’s 表示许宁的',
+  ningning: '宁宁，人名或小名',
+  ninth: '第九；twenty-ninth 指第二十九',
+  nod: '点头',
+  note: '便条；留言',
+  number: '数字；number candles 指数字形状的蜡烛',
+
+  off: '去掉；wipe off 擦掉，switch off 关掉',
+  offer: '提供；offer for sale 指拿出来卖',
+  official: '正式的；官方的',
+  old: '旧的；以前的。how old 表示几岁。',
+  on: '在……上；hang on 等一下，on the sixth floor 在六楼',
+  opened: '打开了；开了门',
+  order: '订单；订购要求',
+  out: '出；向外。pull out 指抽出，slip out 指滑出。',
+  outside: '外面；外部的',
+  over: '在……期间；over time 表示随着时间推移',
+
+  packet: '一小包；一袋',
+  parcel: '包裹',
+  parts: '零件；组成部分',
+  pass: '递给；传给',
+  passed: '传递了；passed down 指流传下来的',
+  pay: '付钱；支付',
+  payment: '付款；支付的款项',
+  piano: '钢琴',
+  pick: 'pick up the phone 指拿起听筒、接电话',
+  pickup: '领取；取件',
+  planting: '种植；栽种',
+  pointed: '指了指；pointed at 指向……',
+  practice: '练习；practice room 指练习室',
+  price: '价格',
+  problem: '问题；麻烦',
+  proof: '证明；凭证',
+  pulls: '拉；pulls out 指掏出、抽出',
+  putting: '放；putting parts together 指组装零件',
+  pyjamas: '睡衣，英式拼法',
+
+  quick: '迅速的；快速的',
+  quiet: '安静的；没有声音的',
+  rabbit: '兔子',
+  "rabbit's": '兔子的',
+  radio: '广播；radio station 指广播电台',
+  rain: '雨；雨水',
+  reads: '读；阅读',
+  ready: '准备好的；ready for use 指可以使用',
+  record: '记录；pickup record 指领取记录',
+  related: '有亲属关系的；有关联的',
+  remembers: '记得；还记得',
+  remove: '去除；清除',
+  rests: '放着；搁在',
+  ribbon: '缎带；丝带',
+  right: '对；没错。right here 表示就在这里。',
+  rings: '铃声响起；电话响了',
+  room: '房间；酒店客房',
+  rule: '规定；规则',
+  rushes: '冲；rushes in 指急忙冲进来',
+
+  safest: '最安全的',
+  sale: '出售；for sale 表示待售',
+  say: '说；说出',
+  scare: '吓到；使害怕',
+  scared: '吓到了；也可指感到害怕的',
+  seat: '座位',
+  secret: '秘密；keep something a secret 指对某事保密',
+  seen: '看过；见过，see 的过去分词',
+  "she'd": '接原形是 she would，表示她会；接过去分词是 she had，表示她之前已经……',
+  "she's": '这里是 she is 的缩写，她是……、她正……',
+  shop: '商店；店铺',
+  shortest: '最短的',
+  should: '应该；should be 指本该在的位置或状态',
+  show: '表演；作动词指给人看、表明',
+  singer: '歌手',
+  single: '单个的；一次的',
+  sisters: '姐妹',
+  sit: '坐；sit with 指坐下陪某人',
+  sits: '坐着',
+  six: '六；六点',
+  sixth: '第六；sixth floor 指六楼',
+  sleep: '睡觉；sleep in 指睡个懒觉',
+  sleeve: '衣袖；袖子',
+  slip: '小单据；作动词时指滑出或悄悄放入',
+  slips: '轻轻放入；塞进',
+  smaller: '更小的；小一号的',
+  smells: '闻起来；散发出……气味',
+  smiles: '微笑；笑了',
+  smoothing: '轻轻抚平；弄平',
+  soft: '轻柔的；声音轻的',
+  "someone's": '某人的',
+  sometimes: '有时；偶尔',
+  songs: '歌曲，song 的复数',
+  sorry: '抱歉；对不起',
+  sound: '听起来；声音',
+  soundproof: '隔音的',
+  sounds: '听起来',
+  spell: '拼写；拼出',
+  spot: '位置；地点',
+  staff: '工作人员；staff chat 指工作群',
+  starts: '开始；开工',
+  station: '站；radio station 指电台',
+  stay: '留在；停留。stay away from 表示避开。',
+  staying: '住下；在酒店住宿',
+  stops: '停下；停靠',
+  storage: '存放；寄存保管',
+  store: '商店；店铺',
+  straighten: '摆正；整理好',
+  sudden: '突然的；出乎意料的',
+  summer: '夏天；夏季',
+  swap: '互换；swap shifts 指换班',
+  switched: '换了；switched back 指改回去',
+  switching: '切换；switching off 指关掉',
+
+  table: '桌子；餐桌',
+  take: '拿；take a guess 猜一猜，take a photo 拍照',
+  teacher: '老师；教师',
+  tear: '撕；tear apart 指撕开',
+  tell: '告诉；转告',
+  ten: '十；十点',
+  "they're": 'they are 的缩写，这里指她们是……',
+  thin: '细的；薄的',
+  thumb: '拇指',
+  ticket: '票；入场券',
+  tilts: '使倾斜；把……斜过来',
+  times: '时光；good times 指美好时光',
+  together: '一起；放在一起',
+  told: '告诉了，tell 的过去式',
+  tonight: '今晚',
+  took: '拿了；took a picture 或 took a photo 指拍了照',
+  towards: '朝；向着',
+  train: '火车',
+  translate: '翻译',
+  tree: '树',
+  tune: '曲调；旋律',
+  turns: '转动；turns A into B 指把 A 变成 B',
+  tv: '电视；电视机',
+  twenty: '二十',
+  twice: '两次；两遍',
+
+  umbrella: '雨伞',
+  under: '在……下面',
+  unties: '解开；松开',
+  until: '直到；delay until ten 指推迟到十点',
+  up: '向上；pick up 拿起，come up 上楼来',
+  upset: '心烦的；不安的；难过的',
+  upstairs: '楼上；到楼上',
+  vanilla: '香草；香草味',
+  visit: '到访；来访',
+  voice: '嗓音；说话声',
+  wait: '等；wait for 指等待某人或某事',
+  watch: '看着；注视',
+  water: '水',
+  "we've": 'we have 的缩写，接过去分词时表示我们已经……',
+  went: '去了，go 的过去式',
+  which: '哪一个；哪一版',
+  window: '窗户；by the window 指靠窗',
+  wiping: '擦拭；wiping … off 指擦掉……',
+  without: '没有；不做某事就……',
+  woman: '女人；女士',
+  women: '女人，woman 的复数',
+  worry: '担心；忧虑',
+  worse: '更糟；更差',
+  write: '写；写下来',
+  writes: '写字；书写',
+  xu: '许，许宁的姓',
+  years: '年；多年',
+  yet: '已经；还。not yet 表示还没有。',
+  yourself: '你自己；have the lobby to yourself 指大堂里只有你一人'
+};
+Object.assign(window.HOTEXTRA,{section:'部分；表格中的一栏',step:'步骤；next step 表示下一步',"what's":'what is 的缩写，什么是；这里询问下一步安排',chose:'选择了，choose 的过去式'});
+</script><script>// Hotel 608. Every route rejoins the same common lines before the next choice.
+(()=>{
+const m=(who,zh,en,soft=false)=>({who,zh,en,soft});
+const n=(z,e)=>m('n',z,e,true), h=(z,e,face=1)=>({...m('me',z,e,true),face});
+const a=(z,e,s)=>m('a',z,e,s), b=(z,e,s)=>m('b',z,e,s), c=(z,e,s)=>m('c',z,e,s), d=(z,e,s)=>m('d',z,e,s);
+const f=(id,title,pickTitle,zh,en,ico='FileText')=>({...m('file',zh,en),title,id,ico,pickTitle});
+const opt=(eng,zh,reply)=>({eng,zh,label:zh,reply});
+const ask=(q,...options)=>({type:'ask',q,options,face:1});
+const quiz=(q,key,ans,why,...options)=>({type:'quiz',q,key,ans,why,options,face:1});
+const stop=name=>({type:'stop',name});
+const spell=pool=>({type:'spell',pool,otherwise:[pool[0][3],pool[0][1]+pool[0][0]+pool[0][2]]});
+const at=(ch,time,title,ms,task)=>({ch,time,title,ms,task});
+window.HOTEL={
+parts:[['门外那个女人','前台交班 · 雨夜来电','Moon','23:50'],['照片里的小姑娘','一本旧相册，两段记忆','Image','02:04'],['留在楼下的东西','重新读一次交班留言','Mail','02:16']],
+people:{a:['阿禾','晚班同事','禾'],b:['许宁','大堂','宁'],c:['林岚','608 来电','岚'],d:['乔姐','值班经理','乔'],me:['我','心声','我']},
+story:[
+at(0,'23:50','大堂 · 交班',[
+n('雨把玻璃门外的霓虹灯拉成了一条条细线。你把工牌翻正。今晚，整座大堂就你一个人。','Rain turns the neon lights outside into thin lines. You straighten your badge. Tonight you have the lobby to yourself.'),
+a('头一次独自值夜班，紧张吗？','Nervous about your first night shift alone?'),
+a('乔姐整晚都在。有事找她，她是你今晚的联系人。','Jo is available all night. She’s your contact for this shift.'),
+n('阿禾撑开伞，又把伞收了。','He opens his umbrella, then closes it again.'),
+a('差点忘了。608。今晚谁来都别直接补房卡。','I almost forgot. Room 608. Don’t replace their key card without calling the room first.'),
+f('room','608 · 客人留言','Room 608 · Guest request','特别请求。请先给我打电话，我想自己开门。','Special request: Please call me first. I want to open the door myself.','StickyNote')
+],ask('阿禾还没走远，你想问清楚哪一点？',
+opt('Who made the request?','谁提的这个要求？',a('住在608的林女士。她特地跑下来，让我当着她的面写的。','Ms Lin in 608. She came down to watch me write it.')),
+opt('Even if the guest has ID?','就算客人有身份证也不行？',a('对。她说，哪怕对方有证件，也请先给房间打电话。','Right. She asked us to call even if we’ve seen their ID.')))),
+at(0,'23:54','夜班手册',[
+a('这是林女士下午亲自提的要求。她说有人突然进门，她会害怕。','Ms Lin made the request herself. She said a sudden visit might scare her.'),
+f('desk','交班本 · 房卡','Front desk · Key cards','补发房卡前，先确认住客身份，核对所有登记入住者的详细信息。','Before you replace a key card, confirm the guest’s identity. Check the details of everyone registered in the room.','BookOpen'),
+a('能查到入住登记的人才算住客。谁付款的可不一定住这儿。','People sometimes pay for a room without staying in it.',true),
+n('他用蓝笔圈住下面的名字，把一张对折的单子压在交班本底下。','He circles a name in blue and slips a folded slip under the book.'),
+f('hold','前台 · 寄存便条','Front desk · Pickup note','608，许宁。留在楼下，等本人来取。存放位置见夹页。','608 · Xu Ning. Hold for pickup downstairs. See inside for the location.','Paperclip'),
+a('要是有人提起608的事，你第一步做什么？','If someone asks for a new key to 608, what do you do first?')
+],quiz('你记得林女士的要求吗？','request',1,'她的特别请求是先给房间打电话，等她自己开门。',
+opt('I’ll make a new card first.','我先补一张卡。',a('等一下，别急着做卡。','Wait. Don’t make one yet.')),
+opt('I’ll call the room first.','我先给房间打电话。',a('对，这句话最重要。','Right. That’s the most important part.')),
+opt('I’ll send someone upstairs with a key.','我让人带钥匙上去。',a('慢一点，她还想自己开门呢。','Hang on. She wants to open the door herself.')))),
+at(0,'02:00','大堂 · 停车场入口',[
+n('两小时过去。你刚拆开一包饼干，一个穿灰睡衣的女人抱着一本旧相册冲进大堂。','Two hours later, just as you open a packet of biscuits, a woman in grey pyjamas rushes in with an old photo album.'),
+b('608，能帮我补张房卡吗？我下楼去车里拿了这个，房卡忘在屋里了。','Room 608. Can I get another key card? I went to the car for this and left mine inside.'),
+b('我在门口敲了好久。她醒着，可她……她不肯开门。','I kept knocking. She’s awake, but she won’t let me in.',true),
+n('她从手机壳里抽出身份证。许宁。交班本上用蓝笔圈住的那个名字。','She pulls her ID out of her phone case. Xu Ning. The name in blue ink.'),
+b('我们俩都是今天下午登记的。你可以核实我的身份。','We both registered this afternoon. You can check my identity.')
+],ask('她把证件推过来。你先怎么问？',
+opt('Could you confirm your booking details?','能核实一下您的预订信息吗？',b('两晚，房费里只含一份早餐。我又多订了一份。','Two nights. Only one breakfast was included, so I added another.')),
+opt('What did you say at the door?','您在门外说了什么？',b('我说我去前台拿卡，让她别急。她听见了。','I said I’d get a card downstairs. I told her not to worry. She heard me.')))),
+at(0,'02:02','608 · 来电',[
+f('stay','当晚入住单','Guest list · Tonight','608，林岚、许宁。两人都已登记。两份早餐。','608 · Lin Lan and Xu Ning. Both guests are registered. Breakfast for two.','ClipboardList'),
+b('经理现在有空吗？我跟屋里的人说了，我会来前台。','Is the manager available? I told the woman upstairs I was coming here.'),
+n('一切都对得上。你还没拿起听筒，电话先响了。屏幕上跳着三个数字。608。','Everything matches. Before you can pick up the phone, it rings. Three digits flash on the screen. 608.'),
+c('穿灰色睡衣的那个女人……是不是已经到前台了？','Is the woman in grey pyjamas at your desk yet?'),
+c('别给她开门。她连我女儿的小名都知道。','Don’t let her in. She even knows my little girl’s nickname.'),
+h('许宁正拿袖口擦相册上的雨水。','I can see Xu Ning wiping rain off the album with her sleeve.'),
+c('她说……她就是我女儿。','She says she’s my daughter.')
+],stop('接着听这通电话')),
+at(1,'02:04','工作群 · 值班经理',[
+d('我在六楼，先去陪林女士。你留在前台，陪陪许宁。','I’m on the sixth floor. I’ll sit with Ms Lin. Stay downstairs and support Xu Ning.'),
+d('先看紧急情况那一栏。留意上面的名字和关系。','Find the emergency section. Check the name and the relationship.'),
+n('许宁掏出手机，屏幕是一张两个女人的合照。你打开值班群。','Xu Ning pulls out her phone. The screen shows two women together. You open the staff chat.')
+],spell([
+['contact','Who is her emergency ','?','她的紧急联系人是谁？'],
+['detail','Can you check one more ',' for me?','能再帮我核对一个细节吗？']
+])),
+at(1,'02:06','登记信息 · 紧急联系人',[
+f('family','林女士 · 紧急联系人','Ms Lin · Emergency contact','紧急联系人，许宁。与住客关系，女儿。','Emergency contact: Xu Ning. Relationship to guest: daughter.','UserRound'),
+d('这个联系人是林女士自己写的。还有别的证据能说明她们是什么关系吗？','Ms Lin chose this contact herself. Is there any other evidence that they’re related?'),
+c('我怎么可能认不出自己的女儿呢？','How could I not recognize my own daughter?'),
+c('我女儿才七岁呀。','My little girl is only seven.'),
+n('你又看了一眼证件上的出生日期。再对了一遍今天的日子。许宁今天刚满二十九岁。','You check the date on the ID again. Today is Xu Ning’s twenty-ninth birthday.'),
+b('她说……几岁？','How old did she say I was?')
+],ask('许宁盯着手里的相册。你会怎么说？',
+opt('Seven. Does that sound familiar?','七岁。听起来熟悉吗？',b('七岁……我知道是哪一年了。','Seven... I know which year that was.')),
+opt('Do you have a photo from when you were seven?','你有七岁时的照片吗？',b('有。就在第一页。','Yes. Right here on the first page.')))),
+at(1,'02:08','许宁的相册 · 第一页',[
+n('相册里夹着一张旧照片。小姑娘戴着歪歪扭扭的纸皇冠，盘腿坐在床上。床头有个白兔蛋糕。','In the photo, a little girl in a crooked paper crown sits cross-legged on a bed. A rabbit cake rests beside her.'),
+f('photo','照片背面 · 林岚手写','Photo album · Back of the photo','宁宁七岁。第一次带她出门住酒店。608。','Ningning, age seven. Our first night in a hotel. Room 608.','Image'),
+b('房间看着眼熟吧？连窗帘都没换。','Does the room look familiar? Even the curtains are the same.'),
+b('妈妈还记得那晚每一个小细节，但有时候她认不出现在的我。','Mum can recall every detail of that night. Sometimes she doesn’t recognize me now.'),
+d('照片和登记表已经足够说明她们的关系了。先把证件还给她。','We have enough evidence now. Give her back her ID.'),
+b('我以为，回到这里，她就能认出我。','I thought she’d remember me here.')
+],ask('你想多听听哪一段？',
+opt('What do you remember about that cake?','你还记得那个蛋糕吗？',b('你看，兔子只有一只耳朵。我伸手指了一下，妈妈赶紧把相机放下了。','See? Just one ear. I pointed at it and Mum put the camera down in a hurry.')),
+opt('Did your mum see the photo today?','你妈妈今天看过这张照片吗？',b('下午她借去十分钟。还回来前，还拿手机拍了一张。','She borrowed it this afternoon. She took a picture of it on her phone.')))),
+at(1,'02:11','大堂 · 窗边',[
+b('她说照片里那只兔子很眼熟。今晚她又想看，我才去车里拿。','She said the rabbit looked familiar. Tonight she wanted another look, so I went out to the car.'),
+b('我带她来这儿，想让她想起那些好日子。','I brought her here to remind her of the good times.'),
+b('她一着急，我就不知道该怎么陪她了。','When she gets upset, I don’t know how to support her.'),
+b('我最担心的是……会不会是我把事情弄糟了？','My biggest concern is that I made things worse.'),
+n('她用拇指轻轻抹过照片上那只少了一只耳朵的兔子。','Her thumb brushes the spot where the rabbit’s ear should be.'),
+d('林女士只担心一件事。她说楼下有东西要留给她女儿。你能想起阿禾交代过什么吗？','Ms Lin has one concern. She left something downstairs for her daughter. Can you recall what the last shift told you?')
+],stop('翻回今晚的交班记录')),
+at(2,'02:16','值班群 · 寄存记录',[
+d('她说阿禾拿蓝笔圈了名字。你能找到那张便条吗？','She says he circled a name in blue. Can you find the note?',true),
+h('蓝笔……我接班时见过。','Blue ink... I saw it when I came in.'),
+d('看便条上写的领取方式，我们得先弄清楚东西放在哪儿。','Look for the pickup instructions. We need to confirm the location.')
+],{type:'proof',q:'哪张记录说明了东西要留在哪里、由谁来取？',pool:['room','hold','stay','photo'],ans:['hold']}),
+at(2,'02:18','交班本 · 折起来的单据',[
+n('你展开那张对折的单子，闻到一股淡淡的香草味。','You open the folded slip under the book. It smells faintly of vanilla.'),
+f('pickup','领取登记 · 许宁','Pickup record · Xu Ning','大堂冷柜。请许宁领取时签字。保管不收费。','Lobby fridge. Please ask Xu Ning to sign at pickup. No charge for storage.','FilePenLine'),
+f('meal','背面 · 早餐留言','Breakfast delivery','明早的早餐请推迟到十点送。想让女儿多睡一会儿。','Please delay breakfast delivery until ten. Let my daughter sleep in.','Coffee'),
+d('原始单据在你手上吗？你接下来打算怎么做？','Do you have the original slip? What’s your next step?')
+],spell([
+['location','I’ll check the pickup ',' now.','我现在去核对领取地点。'],
+['request','I’ll check her original ','.','我去核对她最初的请求。'],
+['confirm','I’ll ',' the pickup with her.','我会跟她确认领取事宜。'],
+['identity','I’ve checked her ','.','我已经核实过她的身份了。']
+])),
+at(2,'02:20','大堂冷柜 · 608',[
+n('冷柜里有一只浅蓝色的盒子。缎带下面压着一张照片的复印件。小姑娘，纸皇冠，床头的白兔。','There’s a light blue box in the fridge. Under the ribbon is a copy of the photo. The girl, the paper crown, the rabbit.'),
+f('cake','蛋糕店 · 原始订单','Bakery · Original order','按原照片做一个小一号的蛋糕，不另收费。请留一张靠窗的桌子。','A smaller version of the cake in the original photo. No extra charge. Please reserve a table by the window.','FileText'),
+b('每年过生日，妈妈都要订靠窗的桌子。算是我家的传统了。','Mum always reserves a table by the window. It’s a family tradition.'),
+b('今天我跟她说，我们可以晚点再吃早饭。没想到她自己去改了时间。','I said we could delay breakfast. I didn’t know she’d changed the delivery time herself.'),
+d('店里问她要哪一版时，她另外写了张便笺。','When they asked which version she wanted, she wrote them a note.')
+],ask('许宁认出了盒子上的笔迹。接下来呢？',
+opt('Can I show you the note?','我把便笺给你看，好吗？',b('好。她写字的时候，总把纸斜过来一点。','Yes. She always tilts the paper when she writes.')),
+opt('Let’s open it by the window.','我们去窗边拆吧。',b('好，最里面那张。她喜欢坐那儿。','Yes. The table in the corner. Her favourite.')))),
+at(2,'02:22','窗边 · 给宁宁',[
+b('我在这儿签字，对吗？','Do I sign here?'),
+n('你点点头，把盒子转向她。她先看完了缎带下面那几行小字。','You nod and turn the box towards her. She reads the lines under the ribbon.'),
+f('ears','林岚 · 给蛋糕师的留言','Note to the baker','两只耳朵都要。拍照之前，她已经吃掉了一只。','Both ears, please. She ate one before we took the photo.','StickyNote'),
+b('她还记得。那只耳朵的事，她每年都要说一遍。','She remembers. She reminds me about that ear every year.'),
+b('吃耳朵这事，后来也成了传统。','Eating the ears became a tradition too.'),
+n('许宁笑了。她解开缎带，纸袋里滑出两支数字蜡烛。','Xu Ning smiles. She unties the ribbon. Two number candles slip out of a paper bag.'),
+{...n('一支是 2。一支是 9。','A two. And a nine.'),special:'candles'},
+n('盒底还有一封写给前台的信。','There’s one last note, for the front desk.'),
+f('letter','下午 4 点 · 林岚的便笺','A note for the front desk','如果我又忘了她，请替我告诉她，这不是她的错。','If I forget her again, please tell her it’s not her fault.','Mail'),
+n('你把纸条递给许宁。她看了两遍，慢慢抚平纸角。','You pass her the note. She reads it twice, smoothing the corners.'),
+b('可以帮我再拨一次608吗？','Could you call 608 for me?')
+],{type:'listen',name:'把听筒递给许宁'}),
+at(2,'02:26','608 · 电话接通',[
+b('您好。刚刚一直敲门，吓着您了，对不起。','Hello. I’m sorry I scared you when I kept knocking.'),
+n('电话里传来轻轻一声响，像是有人把电视关掉了。','There’s a soft click, like someone switching off the TV.'),
+c('你找到你要找的人了吗？','Did you find the person you were looking for?'),
+b('还没。我在等我妈妈。','Not yet. I’m waiting for my mum.'),
+n('电话那头静了一会儿。','For a moment, the line goes quiet.'),
+c('那你上来坐会儿吧。','Why don’t you come up and sit with me?'),
+{...c('你等你妈妈，我等我女儿。','You can wait for your mum. I’ll wait for my daughter.'),alwaysZh:true},
+n('电梯停在六楼。几分钟后，乔姐发来一条消息。','The lift stops on the sixth floor. A few minutes later, Jo sends a message.'),
+d('门开了。林女士自己开的。','The door is open. Ms Lin opened it herself.',true),
+n('你合上交班本。第一页上，阿禾的字迹还在。','You close the book. You remember the first note.'),
+{...n('「她想自己开门。」','“She wants to open the door herself.”'),special:'last'}
+],{type:'finish',name:'交班 · 查看本篇记录'})
+]};
+})();
+</script><script>window.EXAM={"shift":[49,65,20],"register":[16,9,26],"confirm":[23,14,10],"request":[26,13,23],"identity":[18,39,28],"replace":[47,42,13],"available":[48,63,225],"emergency":[17,17,16],"relationship":[109,168,21],"recognize":[34,42,4],"familiar":[28,28,76],"recall":[18,18,6],"concern":[79,88,40],"remind":[18,19,6],"delivery":[23,13,15],"location":[22,22,48],"original":[9,33,74],"sign":[78,49,38],"tradition":[31,30,15],"charge":[42,44,68],"reserve":[20,37,19],"contact":[43,34,83],"detail":[45,46,22],"evidence":[52,87,133],"version":[10,22,16],"delay":[30,27,19],"support":[118,103,130]};</script><script>'use strict';
+const $=(q,el=document)=>el.querySelector(q), $$=(q,el=document)=>[...el.querySelectorAll(q)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
+const i=(n,z=20,cl='')=>'<svg class="ic '+cl+'" width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||ICONS.Star)+'</svg>';
+const button=(act,html,cl='',attrs='')=>'<button type="button" data-do="'+esc(act)+'" class="'+cl+'" '+attrs+'>'+html+'</button>';
+const iconBtn=(act,name,desc,cl='')=>button(act,i(name),cl+' icon','aria-label="'+desc+'" title="'+desc+'"');
+const chip=(x,v='')=>'<span class="chip '+v+'">'+x+'</span>';
+const pad=n=>String(n).padStart(2,'0');
+const officeLex=window.LEX, officeExtra=window.EXTRA, hotelExtra={...officeExtra,...window.HOTEXTRA};
+const recurrent=['contact','detail','evidence','version','delay','support'];
+const lexAll={...officeLex,...HOTLEX};
+const worlds=[
+ {title:'入职第一天，主管偷了我的方案',short:'入职第一天',genre:'职场 · 轻悬疑',job:'创意部设计助理',story:window.STORY,parts:window.parts,people:window.people,words:Object.keys(officeLex)},
+ {title:'凌晨两点，千万别给 608 开门',short:'凌晨两点',genre:'酒店 · 悬疑',job:'酒店夜班前台',...HOTEL,words:[...Object.keys(HOTLEX),...recurrent]}
+];
+const base=Object.create(null),allForms=Object.create(null);
+for(const w in lexAll)for(const f of [w,...lexAll[w].forms])allForms[f]=w;
+window.LEX=lexAll;
+const target=Object.keys(LEX);
+
+const defaults=()=>({chara:'girl',name:'',goal:'雅思',voice:'uk',mode:'easy',started:false,ended:false,index:0,log:[],seen:{},look:{},history:[],star:{},known:{},startedAt:0,sec:0,events:[],helps:[],reviews:{},spelling:{},endDate:0,trail:[],original:{},shown:{},selection:[],quizHelp:{},solved:0,archived:[]});
+const STORE='wordcase.two-worlds.v2', oldStore='wordcase.whalecup.v1.4';
+const shared=['chara','name','goal','voice','mode','star','known','reviews'];
+const states=[defaults(),defaults()];
+let world=1,hotel=true,s,storyTitle,canSave=true,bookScope='both';
+try{
+ const disk=JSON.parse(localStorage.getItem(STORE)||'null');
+ if(disk?.states?.length===2){
+  for(let j=0;j<2;j++)Object.assign(states[j],disk.states[j]);
+  world=disk.world===0?0:1;
+ }else{
+  const legacy=JSON.parse(localStorage.getItem(oldStore)||'null');
+  if(legacy&&worlds[0].story[legacy.index]){
+   Object.assign(states[0],legacy);
+   for(const k of shared)states[1][k]=states[0][k];
+  }
+ }
+}catch{canSave=false}
+function syncShared(){
+ if(!s)return;
+ states[world]=s;
+ for(const k of shared)states[1-world][k]=s[k]
+}
+function activate(id){
+ syncShared();
+ world=id;hotel=id===1;s=states[id];
+ const w=worlds[id];storyTitle=w.title;
+ window.STORY=w.story;window.parts=w.parts;window.people=w.people;
+ window.EXTRA=hotel?hotelExtra:officeExtra;
+ for(const key of Object.keys(base))delete base[key];
+ for(const key of w.words)for(const form of [key,...LEX[key].forms])base[form]=key;
+ document.documentElement.classList.toggle('hotel',hotel);
+ document.title='词案簿 · 双世界试玩';
+ document.querySelector('meta[name="theme-color"]').content=hotel?'#e9eff9':'#f9faf6';
+}
+const save=()=>{syncShared();try{localStorage.setItem(STORE,JSON.stringify({world,states}))}catch{canSave=false}};
+activate(world);
+const $app=$('#app'), layer=$('#layer');
+const number=id=>'0'+(id+1), activeWords=()=>worlds[world].words;
+const allSeen=w=>states.some(r=>!!r.seen[w]);
+const seenAt=w=>Math.min(...states.map(x=>x.seen[w]||Infinity));
+const lookup=w=>states.reduce((n,r)=>n+(r.look[w]?.n||0),0);
+const inScope=w=>bookScope==='both'?allSeen(w):!!states[+bookScope].seen[w];
+const startOf=w=>Math.min(...states.map(x=>x.look[w]?.first||Infinity),seenAt(w),Date.now());
+const byWorld=(id)=>states[id].ended?'已完结':states[id].started?'第'+'一二三'[worlds[id].story[states[id].index].ch]+'节 · 继续':'未开始';
+
+let name=()=>s.name||'小禾';
+let view='home',bookTab='all',filter='',timer,stack=[],audio,review=null,draft=null,readerPos=0,afterClose=null;
+const today=(d=Date.now())=>{let t=new Date(d);return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate())};
+const dayno=(t=Date.now())=>Date.parse(today(t)+'T00:00:00Z')/86400000;
+const curr=()=>STORY[s.index], ch=()=>curr().ch, firstOf=c=>STORY.findIndex(v=>v.ch===c);
+const english=m=>m.en&&(m.who==='me'&&m.face==null||!m.soft||s.mode==='full');
+const emit=(txt)=>{clearTimeout(timer);$('#toast').textContent=txt;$('#toast').classList.add('visible');timer=setTimeout(()=>$('#toast').classList.remove('visible'),2400)};
+function heroPic(face=0,type=s.chara,extra=''){
+return '<span class="sprite '+type+' '+extra+'" aria-hidden="true" style="--x:'+(face%3*50)+'%;--y:'+(face>2?100:0)+'%"></span>'}
+const logo=`<svg width="44" height="40" viewBox="0 0 48 44" fill="none" aria-hidden="true"><path d="M4 13q11-4 20 2 10-6 20-2l-1 23q-11-2-19 4-8-6-19-4z" fill="#20b4a0" stroke="#183b40" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 8q10-1 16 5 8-6 16-5v23q-10 0-16 5-6-5-16-5Z" fill="#fffdf2" stroke="#183b40" stroke-width="2.3" stroke-linejoin="round"/><path d="M24 13v22" stroke="#183b40" stroke-width="2"/><path d="M33 1q1 8 9 10-8 1-9 10-1-8-9-10Q32 9 33 1" fill="#ffcf46" stroke="#183b40" stroke-width="1.8"/><path d="m12 17 7 2m-7 4 7 2" stroke="#16a492" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+const diamond='<svg class="diamond" viewBox="0 0 28 31" width="23" fill="#ffd050" stroke="#243f43" stroke-width="1.6"><path d="M14 1Q16 13 27 15Q16 17 14 30Q12 17 1 15Q12 13 14 1Z"/></svg>';
+const nav=()=>'<nav class="navbar"><div>'+[['home','House','首页'],['world','Compass','世界'],['book','BookOpen','词本'],['me','UserRound','我的']].map(([k,ic,z])=>button('nav:'+k,i(ic,22)+'<span>'+z+'</span>',view===k?'active':'',view===k?'aria-current="page"':'')).join('')+'</div></nav>';
+const header=()=>`<header class="mast"><div>${button('nav:home',logo+'<strong>词案簿</strong>','brand')}<div class="flex">${button('goal',i('GraduationCap',18)+s.goal+i('ChevronDown',14),'goal')}${iconBtn('settings','Settings2','阅读与发音设置','settings')}</div></div></header>`;
+function show(at,opts={}){
+tick();choiceData.clear();visibleChoices.clear();clearTimeout(timer);$('#toast').classList.remove('visible');view=at;stack=[];layer.innerHTML='';document.body.classList.remove('modal');document.body.classList.toggle('reading',view==='play');
+if(view==='play')renderStory(opts);
+else{
+$app.innerHTML=header()+'<main class="page '+view+'">'+({home,world:worldPage,book:bookPage,me:mePage,end:endPage,review:reviewPage}[view]||home)()+'</main>'+nav();
+if(!opts.keep)window.scrollTo(0,0)
+}
+}
+function pop(fn,width='',push=true){
+if(!push)stack.pop();
+if(stack.length)stack.at(-1).scroll=$('.sheet',layer)?.scrollTop||0;
+stack.push({fn,width,scroll:0});renderPop()
+}
+function renderPop(reset=false){
+const top=stack.at(-1);
+if(!top){layer.innerHTML='';document.body.classList.remove('modal');if(afterClose){const f=afterClose;afterClose=null;f()}return}
+const scroll=reset?$('.sheet',layer)?.scrollTop||0:top.scroll;
+document.body.classList.add('modal');
+layer.innerHTML='<div class="shade"><section role="dialog" aria-modal="true" aria-label="详情" class="sheet '+top.width+'"><div class="grab"></div>'+iconBtn('close','X','关闭','x')+top.fn()+'</section></div>';
+$('.sheet',layer).scrollTop=scroll;
+}
+const closePop=()=>{stack.pop();renderPop()};
+const modeName=()=>s.mode==='full'?'沉浸':'轻松';
+function progress(){
+return parts.map(([z,info,ic],c)=>{
+let done=s.ended||ch()>c,active=!done&&ch()===c;
+return button(done?'read:'+c:active?'start':'locked',`<span class="miniart art${c}">${i(ic,23)}</span><span class="grow"><em>第${'一二三'[c]}节</em><b>${z}</b></span>${done?i('CircleCheck',21,'teal'):active?i('ChevronRight',19):i('LockKeyhole',17)}`,'chapter '+(active?'current':done?'past':'later'))}).join('')
+}
+function titleLine(text,act='',more=''){return '<div class="titleline"><h2>'+text+'</h2>'+(more?button(act,more+i('ChevronRight',15),'textlink'):'')+'</div>'}
+function worldsBar(){
+ return '<div class="switcher" aria-label="选择小世界">'+worlds.map((w,j)=>button('world:'+j,'<span>'+number(j)+'</span>'+w.short+(states[j].ended?i('CircleCheck',15):''),j===world?'chosen':'',j===world?'aria-pressed="true"':'aria-pressed="false"')).join('')+'</div>'
+}
+function home(){
+ const active=s.started&&!s.ended,done=s.ended;
+ const intro=hotel?'你独自值夜班，门外的人来补房卡。<br class="wide">这时，房间里的电话打到了前台。':'入职第一场会，投影上出现了你的面试稿。<br class="wide">署名栏里，只有主管的名字。';
+ const caption=done?(hotel?'大堂的电话终于安静了。':'你在会议桌上，拿回了属于自己的署名。'):active?'读到第'+'一二三'[ch()]+'节 · '+curr().title:intro;
+ const due=dueWords().length,hasRead=states.some(o=>o.started);
+ return worldsBar()+`<article class="feature"><div class="photo"><i class="tape"></i></div>
+<div class="copy"><div class="overline"><span class="sticker">${i(hotel?'Moon':'Compass',15)} 世界 ${number(world)}</span><b>${worlds[world].genre}</b></div>
+<h1>${hotel?'凌晨两点，<br>千万别给<span>608</span>开门':'入职第一天，<br>主管偷了<span>我的方案</span>'+diamond}</h1>
+<p class="hook">${caption}</p>
+<div class="stats">${i('Clock3',16)}12–15 分钟<span></span>${i('BookOpen',16)}${hotel?'21 新词 + 6 复现':'27 个目标词'}</div>
+${button(done?'end':'start',(active?'继续故事':done?'查看本篇总结':hotel?'接过夜班工牌':'开始故事')+i('ArrowRight',20),'btn primary launch')}</div></article>
+<div class="homebelow"><section class="chapters">${titleLine('故事章节','nav:world','切换世界')}<div class="card chapterlist">${progress()}</div></section>
+<div class="side">${titleLine('今日回顾', 'nav:book','我的词本')}
+<article class="memo"><div><small>${due?'本轮回顾 · '+Math.min(due,5)+' 个词':hasRead?'两篇共遇见 '+target.filter(allSeen).length+' 词':'从第一句开始'}</small><p>${due?'回到当时的对话，看看还记得多少。':hasRead?'世界各自存档，词本和角色随你同行。':'点英文查词，长按气泡看整句。'}</p>${button('review',hasRead?'再看一眼 '+i('ArrowRight',16):'了解玩法 '+i('ArrowRight',16),'textlink strong')}</div>${heroPic(done?5:0,s.chara,'companion')}<span class="microstar">✦</span></article>
+${button('settings',i('Languages',20)+'<span>阅读与发音</span><small>'+modeName()+' · '+(s.voice==='uk'?'英式':'美式')+'</small>'+i('ChevronRight',16),'settingrow')}
+</div></div>`
+}
+function worldPage(){
+ return '<div class="shelf">'+titleLine('小世界')+'<p class="desc">换个身份，带上你的词本。两段故事可以分开玩，进度各自保存。</p><div class="worlds">'+worlds.map((w,j)=>`<article class="card jacket"><div class="jacketimg cover${j}">${chip('世界 '+number(j)+' · '+w.genre)}</div><section><small>${w.job}　·　${byWorld(j)}</small><h2>${w.title}</h2><p>${j?'21 个新词 · 6 个词在新场景重逢':'27 个目标词 · 从一只纸杯开始'}</p>${button('travel:'+j,(states[j].ended?'查看结案':states[j].started?'继续故事':'进入世界 '+number(j))+i('ArrowRight',17),'btn block '+(world===j?'primary':'ghost'))}</section></article>`).join('')+'</div></div>'
+}
+function startStory(){
+ if(s.ended)return show('end');
+ if(s.started)return show('play');
+ draft={name:s.name,chara:s.chara,mode:s.mode,goal:s.goal};
+ if(states[1-world].started)pop(identity,'idpass');
+ else pop(setup,'onboard');
+}
+function travel(id,run=false){
+ if(world!==id){save();activate(id);filter='';review=null;bookScope='both';}
+ show('home');if(run)startStory();save()
+}
+function doorway(){
+ const j=1-world,other=worlds[j],started=states[j].started;
+ return `<section class="boarding"><div class="jacketimg cover${j}">${chip('世界 '+number(j)+' · '+other.genre)}</div><div><h2>${started?'回到'+other.short:'下一站 · '+other.short}</h2>
+ <p class="desc">${started?'上次的故事停在这里，随时可以回来。':j?'你把画着鲸鱼的样杯收进纸箱。再翻一页，雨点落在大堂的玻璃门上。你的新工牌写着「夜班前台」。':'合上交班本。新的一页，是你画过的一头小鲸鱼。'}</p>
+ <p class="hint">${esc(name())} · 角色、星标和学习记录已保留。${j?'六个词会在酒店里再次出现。':''}</p>
+ ${button('travel:'+j,(states[j].ended?'回看总结':started?'继续故事':'进入世界 '+number(j))+i('ArrowRight',17),'btn primary block')}</div></section>`
+}
+
+function choices(key,value,options){
+return '<div class="chips">'+options.map(([k,t])=>button(key+':'+k,(value===k?i('Check',15):'')+t,value===k?'on':'')).join('')+'</div>'
+}
+const modes=[['easy','轻松模式'],['full','沉浸模式']],goals=['雅思','四级','六级','日常英语'].map(x=>[x,x]),voices=[['uk','英式'],['us','美式']];
+const modeInfo=t=>t==='full'?'英文对话和旁白，长按看中文。':'中文串起故事，关键消息和材料保留英文。';
+function setup(){
+return `<div class="eyebrow">世界 ${number(world)} · 角色档案</div><h2>今天，你是谁？</h2>
+<div class="avatars">${[['girl','女生'],['boy','男生']].map(([k,t])=>button('draft-chara:'+k,heroPic(0,k)+'<b>'+t+'</b>'+(k===draft.chara?i('CircleCheck',20):''),'portrait '+(k===draft.chara?'on':''))).join('')}</div>
+<label class="nick">名字<input id="nick" autocomplete="off" maxlength="10" value="${esc(draft.name)}" placeholder="小禾（可以改名）"></label>
+<h4>学习目标</h4>${choices('draft-goal',draft.goal,goals)}
+<h4>阅读方式</h4>${choices('draft-mode',draft.mode,modes)}
+<p class="hint">${modeInfo(draft.mode)}</p>
+${button('identity','领取工牌 '+i('ArrowRight',19),'btn primary block')}`
+}
+function identity(){
+if(hotel)return `<div class="identity nightid"><div class="badgepin"></div><small>雨庭酒店　/　夜班　23:50 — 08:00</small>${heroPic(0,draft.chara)}<h2>${esc(draft.name.trim()||'小禾')}</h2><p>前厅部 · 夜班前台</p></div>
+<p class="intro">${states[0].started?'你把设计助理的工牌收进词案簿。翻到新的一页，窗外下起了雨。':'这是你第一次独自值夜班。'}今晚你在前台接待住客，保管寄存物，处理房卡申请。阿禾交班前还留了一句叮嘱。</p>
+<div class="hint how">${i('BookOpen',18)}<span>21 个新词，6 个旧词。点词查义，长按翻译，只点字母作答。两次拼写都能请我补全。</span></div>
+${button('enter','去前台接班 '+i('ArrowRight',18),'btn primary block')}${states[0].started?button('changeRole','调整角色和阅读模式','textlink cent'):''}`;
+return `<div class="identity"><div class="badgepin"></div><small>鲸喜创意　/　入职日</small>${heroPic(0,draft.chara)}<h2>${esc(draft.name.trim()||'小禾')}</h2><p>创意部 · 设计助理</p></div>
+<p class="intro">今天是你第一天上班。主管周恺让你九点半到小会议室，给咖啡杯提案会做记录。</p>
+<div class="hint how">${i('MousePointerClick',18)}<span>点单词查意思，长按英文看整句。只有点选项前的字母才会作答。进度自动保存。</span></div>
+${button('enter','推开办公室的门 '+i('ArrowRight',18),'btn primary block')}`
+}
+function recapLine(step){
+if(hotel)return step>=11?'你在冷柜找到了许宁的寄存物。她正在窗边拆开盒子。':step>=9?'交班便条写着留待本人领取。看看折起来的单子，找到存放地点。':step>=7?'许宁的相册里有一张在这里拍的旧照。林女士下午为女儿留了东西。':step>=6?'林女士记得的女儿只有七岁。许宁刚满二十九岁，她拿出了相册。':step>=4?'许宁想回608，林女士却说不认识她。乔姐在六楼，你留在大堂核对信息。':step>=2?'许宁从停车场回来，想补办608的房卡。先别忘了林女士的嘱咐。':'阿禾要下班了。今晚由你接待住客、保管寄存物和处理房卡申请。';
+ return step>=12?'杯子背面的秘密已经讲清楚了。现在还差一个答案，周日的完整样杯是谁送到客户手里的？':
+ step>=11?'你拿回了署名，轮到你向客户讲最后一页。手里这只纸杯还藏着故事的另一半。':
+ step>=10?'周主管说署名是模板自动填的。对一下八点十二分和八点十四分的记录，看看到底改了哪一栏。':
+ step>=8?'周恺拿你的七页面试稿做了提案，而客户早在周日就见过第八页。带上原稿和改名记录，拿回署名。':
+ step>=5?'你找到了上周五发出的八页原稿。查清它是什么时候变成七页的，谁动了署名。':
+ step>=3?'周恺说鲸鱼是他画的，演示到第七页就结束了。你记得自己明明交了八页。':
+ step>=1?'同事递来的样杯上有你画的鲸鱼。九点半，你要给周恺的提案会做记录，留意这只杯子。':
+ '今天是入职第一天。主管周恺让你九点半去小会议室，给咖啡杯提案会做记录。';
+}
+function recap(step=0,compact=false){
+ const where=recapLine(step);
+ if(hotel)return `<section class="recap${compact?' compact':''}" aria-label="前情提要"><div class="recap-head">${i('Moon',17)}<b>${esc(name())} · 酒店前台</b><small>${compact?'前情提要':'世界 02'}</small></div>
+ <p>你入职雨庭酒店刚满一周。今天是你第一次独自值夜班。值班经理乔姐在六楼，有事可以随时给她发消息。</p>
+ <p class="brief-goal">${where}</p></section>`;
+ return `<section class="recap${compact?' compact':''}" aria-label="前情提要"><div class="recap-head">${i('BriefcaseBusiness',17)}<b>${esc(name())} · 创意部设计助理</b><small>${compact?'前情提要':'入职第一天'}</small></div>
+ <p>${compact?'面试时，你给一只纸杯画了鲸鱼和黄星星，交了八页设计稿。':'上周五，为了应聘这份工作，你亲手画了一只小鲸鱼。别的鲸鱼喷水，你的鲸鱼喷出一颗黄星星。'}</p>
+ ${compact?'':'<p>你把这只纸杯的正反两面做成八页设计稿，发给了面试官。你以为它只是一份面试作业。</p>'}
+ <p class="brief-goal">${where}</p></section>`
+}
+function settings(){return `<h2>阅读与发音</h2><h4>阅读方式</h4>${choices('mode',s.mode,modes)}<p class="hint">${modeInfo(s.mode)}</p><h4>默认发音</h4>${choices('voice',s.voice,voices)}
+<p class="hint">目标词提供两种口音。点词卡上的喇叭就能切换试听。</p>
+<h4>学习目标</h4>${choices('setGoal',s.goal,goals)}
+<p class="hint">词卡会突出你选的考试和对应资料。切换目标保留同一个故事与学习记录。</p>
+${button('help',i('CircleHelp',17)+' 玩法与记录说明','linkrow')}${button('close','完成','btn primary block')}`}
+function help(){return `<h2>怎样边读边记？</h2><section class="guide">
+<h4>点一下单词</h4><p>下划线标出本篇 27 个目标词。点开看本句含义，听英美发音。标「已会」后仍能查词，星标只由你添加。</p>
+<h4>想看整句</h4><p>长按英文气泡，或点右下角的翻译按钮。整句翻译不算单独查词。右上角随时切换阅读方式，文件夹保存看过的证据。</p>
+<h4>怎么选回复</h4><p>点选项里的英文单词可以查词，长按句子能展开中文。要作答，请点左边的字母。单句回复则点发送图标。</p><h4>在故事里想一想</h4><p>查过合适的单词，后面才会有补词机会。首字母和补全随时可用，答错也不会卡住。</p>
+<h4>隔天再认一次</h4><p>「再看一眼」先看原句，之后回忆词义，在新语境里认词。复习可跳过，不累计任务。报告保存在当前浏览器，可自行导出。</p></section>${button('close','知道了','btn primary block')}`}
+
+// Script and reading state
+const normalize=w=>w.toLowerCase().replace(/’/g,"'");
+const rx=/[a-zA-Z]+(?:['’][a-zA-Z]+)*/g;
+function mark(str,id=''){
+ let out='',p=0;for(const v of str.matchAll(rx)){
+ const token=normalize(v[0]),w=(view==='review'?allForms:base)[token];
+ out+=esc(str.slice(p,v.index));
+ const wordBtn=button('word:'+token,esc(v[0]),'word '+(w&&!s.known[w]?'target':'')+(s.star[w]?' starred':''),'lang="en" data-mid="'+id+'"');
+ p=v.index+v[0].length;
+ const end=str.slice(p).match(/^[?!,.:;…’”]+/)?.[0]||'';
+ out+=end?'<span class="keepword">'+wordBtn+esc(end)+'</span>':wordBtn;p+=end.length;
+ }return out+esc(str.slice(p))
+}
+const fmt=(z)=>esc(z).replaceAll('{name}',esc(name()));
+const enMark=(z,id)=>z.split('{name}').map(t=>mark(t,id)).join(esc(name()));
+// Reconstruct old choices by their original labels, without rewriting saved progress.
+function listAt(idx,id=world){
+ const {ms,task}=worlds[id].story[idx];
+ const history=states[id].log[idx]?.extras||[];
+ const prior=history[0]?.zh;
+ // Keep previous saves on the same route, including old versions of the two meeting responses.
+ const old=idx===9?['「请恢复我的署名。第八页，我自己讲。」','「请先看记录，再决定谁来讲最后一页。」'].indexOf(prior):-1;
+ const chosen=task.options?.find(o=>o.label===prior)||task.options?.[old];
+ if(chosen)return ms.concat({who:'me',zh:chosen.zh,en:chosen.eng},...(chosen.reply?[chosen.reply]:[]));
+ const extras=history.map(m=>m.who==='me'&&id===0&&task.type==='proof'?{...m,en:'I compared my interview file with the version history.'}:m);
+ return ms.concat(extras)
+}
+const choiceData=new Map(),visibleChoices=new Set();
+function getM(mid){
+ if(choiceData.has(mid))return choiceData.get(mid);
+ let [a,b]=String(mid||'').split('_');return STORY[+a]?listAt(+a)[+b]:null
+}
+function storyData(upto=s.index){
+const all=[];for(let a=0;a<=upto;a++)listAt(a).forEach((m,b)=>all.push({...m,mid:a+'_'+b,idx:a}));return all}
+function sources(w,id=world){
+ const st=states[id];if(!st.started||!worlds[id].words.includes(w))return [];
+ const out=[];for(let a=0;a<=st.index;a++)listAt(a,id).forEach((m,b)=>{
+  if((m.en?.match(rx)||[]).some(token=>allForms[normalize(token)]===w))out.push({...m,mid:a+'_'+b,idx:a,idWorld:id});
+ });
+ const x=st.samples?.[w];if(x&&!out.some(m=>m.en===x.en))out.push(x);
+ return out
+}
+function originalLine(w){
+ const local=sources(w);
+ return local.find(m=>m.mid===s.original[w])||local[0]||sources(w,1-world)[0]
+}
+
+function seeScene(){
+ const now=Date.now();
+ listAt(s.index).forEach((m,b)=>{
+ if(!english(m))return;
+ for(const token of m.en.match(rx)||[]){let w=base[normalize(token)];if(w){s.seen[w]??=now;s.original[w]??=s.index+'_'+b}}
+ });save()
+}
+const isHelped=idx=>s.quizHelp[idx];
+function wordStats(w){
+ const r=s.reviews[w]||{},days=r.days||[], ev=states.flatMap(k=>k.events).filter(a=>a.key===w&&a.ok&&!a.help&&a.kind==='choice');
+ if(s.known[w])return '已会';
+ if(days.length>=2&&dayno(days.at(-1))-dayno(startOf(w))>=7&&!r.miss)return '稳定认读';
+ if(days.length&&!r.miss)return '隔天认出';
+ if(ev.length&&!r.miss)return '当场认出';
+ return lookup(w)?'查过':'见过'
+}
+function record(key,kind,ok,help=false,eligible=false){
+ s.events.push({key,kind,ok,help,eligible,time:Date.now()});save()
+}
+function translated(mid){return choiceData.has(mid)?visibleChoices.has(mid):s.shown[mid]}
+function line(m,mid,files=false){
+ let en=m.alwaysZh&&s.mode==="easy"?false:english(m),doc=m.who==='file',role=m.who;
+ let tag=en?`data-bubble="${mid}"`:'';
+ let t=en?`<div class="en" lang="en">${enMark(m.en,mid)}${button('zh:'+mid,i('Languages',14),'translate '+(translated(mid)?'on':''),'aria-label="查看整句中文"')}</div><div class="zh" ${translated(mid)?'':'hidden'}>${fmt(m.zh)}</div>`:fmt(m.zh);
+ if(m.special==='candles')return '<div class="candlebox" '+tag+'><div class="candlepair" aria-hidden="true"><span>2</span><span>9</span></div>'+t+'</div>';
+ if(m.special==='last')return '<div class="lastline" '+tag+'>'+t+'</div>';
+ 
+ if(doc)return `<article class="doc" ${tag}><div class="label">${i(m.ico,17)}${esc(m.title)}</div><div>${t}</div></article>`;
+ if(role==='n')return `<div class="prose" ${tag}>${t}</div>`;
+ let thought=role==='me'&&m.face!=null,itsMe=role==='me';
+ const [nm,tagname,letter]=people[role];
+ return `<div class="msg ${role} ${thought?'thought':''}">${itsMe?thought?heroPic(m.face):'':'<span class="avatar">'+letter+'</span>'}<div>${itsMe?'':'<div class="sender">'+nm+'<span>'+tagname+'</span></div>'}<div class="bubble" ${tag}>${thought?'<small class="thought-tag">'+esc(name())+' · 心声</small>':''}${t}</div></div></div>`
+}
+const activeSpell=()=>{
+ const t=curr().task;if(t.type!=='spell')return null;
+ if(s.spelling[s.index]&&(!s.known[s.spelling[s.index].row[0]]||hotel))return s.spelling[s.index];
+ delete s.spelling[s.index];
+ const used=s.events.filter(v=>v.kind==='spell').map(v=>v.key);
+ let pool=t.pool.filter(([w])=>!s.known[w]&&s.look[w]&&s.look[w].idx<s.index&&!used.includes(w)).sort((x,y)=>(s.look[y[0]].n-s.look[x[0]].n));
+ if(!pool.length&&hotel)pool=t.pool.filter(([w])=>!s.known[w]&&!used.includes(w));
+ if(!pool.length&&hotel)pool=t.pool;
+ return pool.length?(s.spelling[s.index]={row:pool[0],hint:false,miss:false,val:''}):null
+};
+function dossier(){let rows=storyData().filter(m=>m.id);return '<h2>资料夹</h2><p class="hint">已收到 '+rows.length+' 份记录 · 点英文查词</p>'+rows.map(m=>line(m,m.mid,true)).join('')}
+// Only the key submits. Each word and the sentence live outside that button.
+function choiceRow(action,j,en,zh,selected=false){
+ const id='opt-'+action.replaceAll(':','-');
+ const single=j==null,pick=action.startsWith('pick:'),letter=single?'':String.fromCharCode(65+j);
+ choiceData.set(id,{en,zh,who:'option',action});
+ const label=single?'发送这句回复':(pick?'勾选证据 ':'选择 ')+letter;
+ const attrs='aria-label="'+esc(label+' · '+en)+'"'+(pick?' aria-pressed="'+selected+'"':'');
+ return `<div class="response${single?' single':''}${pick?' evidence-title':''}" lang="en">
+ ${button(action,single?i('Send',19):letter,'answer-key',attrs)}
+ <div class="choice-copy" data-bubble="${id}"><div class="choice-en">${enMark(en,id)}</div>
+ <div lang="zh-CN" class="zh" ${translated(id)?'':'hidden'}>${fmt(zh)}</div></div></div>`
+}
+function answerHint(brief=false){
+ return '<div class="answer-hint">'+(brief?'点字母勾选 · 点词查义 · 长按整句翻译':'点字母作答 · 点词查义 · 长按整句翻译')+'</div>'
+}
+function taskPanel(t){
+ if(t.type==='spell'){
+ let a=activeSpell();if(!a)return choiceRow('skipspell',null,t.otherwise[1],t.otherwise[0]);
+ let [w,head,tail,z]=a.row;
+ return `<div class="spell"><div class="flex"><b>补词回复</b><small>${hotel?(s.index===4?'1 / 2 · 旧词':'2 / 2 · 新词'):'你查过的词'} · 可补全</small></div><p>${z}</p>
+ <form id="fill"><div class="fragment">${mark(head)}<input aria-label="补写英文单词" value="${esc(a.val)}" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" placeholder="${a.hint?w[0]+'…':'填词'}" id="entry">${mark(tail)}</div>
+ <div class="row">${button('initial',a.hint?'首字母 '+w[0].toUpperCase():'首字母','textlink')} ${button('complete','帮我补全','textlink')}<button class="btn primary">发送 ${i('Send',16)}</button></div></form></div>`
+ }
+ if(t.type==='proof')return button('proof',i('Files',19)+' '+(hotel?'翻找交班记录':'对照两份证据')+' '+i('ArrowRight',16),'btn primary block');
+ if(t.type==='ask'||t.type==='quiz')return `<div class="qhead">${heroPic(t.face,s.chara,'qface')}<div><b>${t.q}</b>${answerHint()}</div></div><div class="responses">${t.options.map((o,j)=>choiceRow('opt:'+j,j,o.eng,o.zh)).join('')}</div>`;
+ if(t.type==='stop')return `<div class="pause"><small>${i('Check',15)} 第${'一二三'[ch()]}节 · 已读完</small>${button('rest','先停在这里','textlink')}</div>`+button('go',t.name+i('ArrowRight',17),'btn primary block');
+ if(t.type==='go')return choiceRow('go',null,t.name,t.zh);
+ return button(t.type,t.name+i('ArrowRight',18),'btn primary block')
+}
+function proofSheet(){
+ let rows=storyData().filter(m=>m.id),t=curr().task;
+ return '<h2>'+(hotel?'翻回交班那一页':'把证据放在一起')+'</h2><p class="desc">'+t.q+'</p>'+answerHint(true)+'<div class="files">'+t.pool.map((id,j)=>{
+ let m=rows.find(m=>m.id===id),active=s.selection.includes(id);
+ return '<div class="pf '+(active?'on':'')+'">'+choiceRow('pick:'+id,j,m.pickTitle,m.title,active)+'<div class="pftext" data-bubble="'+m.mid+'">'+enMark(m.en,m.mid)+button('zh:'+m.mid,i('Languages',15),'translate','aria-label="查看整句中文"')+'<p class="zh" '+(translated(m.mid)?'':'hidden')+'>'+fmt(m.zh)+'</p></div></div>'
+ }).join('')+'</div>'+(hotel?'<p class="hint">'+(s.solved?'找写有许宁名字和领取方式的记录。':'选一条记录即可。')+'</p>'+button('pair','核对此条记录','btn primary block')+(s.solved?button('explain','查看解释并继续','textlink cent'):''):'<p class="hint">'+(s.solved?'找出能证明「谁先交稿」和「谁把名字换掉」的记录。已为你保留选对的证据。':'勾选两份证据，再点一次字母可取消。')+'</p>'+button('pair','确认对照 · '+s.selection.length+' / 2','btn primary block')+(s.solved?button('explain','直接看解释并继续','textlink cent'):''))
+}
+function proofOK(helped){
+ stack=[];renderPop();
+ if(hotel)return commit('许宁的东西留在楼下，得由她自己来取。',[],helped?'Hold for pickup 表示留在此处，等本人来领取。':'','It’s downstairs. Xu Ning needs to pick it up herself.');
+ commit('对照面试原件和版本记录。',[{who:'a',en:'',zh:'周五寄出的八页原稿上是你的名字。周一 08:14 的版本记录又写明，周恺把作者换成了自己。两条时间对上了。'}],helped?'已借助提示核对两份文件。':'两份记录相互印证。')
+}
+function commit(zh,extras=[],why='',en=''){
+ const idx=s.index;
+ s.log[idx]={extras:[...(zh?[{who:'me',zh,en,soft:true}]:[]),...extras],why};
+ seeScene();s.index++;s.solved=0;s.selection=[];save();show('play',{from:idx})
+}
+function renderStory(opts={}){
+ const read=!!s.ended;
+ const resumeHere=!read&&s.index>0&&opts.part==null&&opts.from==null&&(opts.scroll==null||opts.recap);
+ seeScene();
+ const t=curr().task;
+ let html='',last=-1;
+ for(let j=0;j<=s.index;j++){
+ let x=STORY[j];
+ if(last!==x.ch){
+ html+=`<section class="break" id="part${x.ch}"><b>第${'一二三'[x.ch]}节</b><strong>${parts[x.ch][0]}</strong></section>`;
+ last=x.ch}
+ if(j===0)html+=recap();
+ if(j===s.index&&resumeHere)html+='<div id="resumeHere">'+recap(j,true)+'</div>';
+ html+='<div class="stamp" id="step'+j+'">'+x.time+'　'+x.title+'</div>';
+ listAt(j).forEach((m,b)=>{if(b===x.ms.length)html+='<div id="jump'+j+'"></div>';html+=line(m,j+'_'+b)});
+ if(s.log[j]?.why)html+='<div class="aside">'+i('Lightbulb',16)+'<span>'+s.log[j].why+'</span></div>'
+ }
+ $app.innerHTML=`<main class="reader">
+ <header class="threadtop">${iconBtn('leave','ChevronLeft','回到首页')}<div><strong>${read?'完整记录':parts[ch()][0]}</strong><small>${read?'已结案':'第 '+(ch()+1)+' / 3 节'} · 已遇见 ${Object.keys(s.seen).length} / 27 词</small></div>
+ ${button('recap','前情','readmode recapButton')}${button('settings',modeName(), 'readmode')}${iconBtn('docs','FolderOpen','资料夹')}</header>
+ <div class="bar"><span style="width:${((s.index+1)/STORY.length)*100}%"></span></div>
+ <div class="thread" tabindex="0"><div class="stream">${html}</div></div>
+ <footer class="actions">${read?button('end','回到总结 '+i('ArrowRight',17),'btn primary block'):taskPanel(t)}</footer>
+ ${button('advanceRead','继续阅读 '+i('ArrowDown',16),'readon')}${button('latest',i('ArrowDown',16)+' 最新消息','latest','hidden')}
+ </main>`;
+ const thread=$('.thread'),btn=$('.latest');
+ function position(){
+ if(opts.scroll!=null)thread.scrollTop=opts.scroll;
+ else{
+ const tag=resumeHere?'resumeHere':opts.part!=null?'part'+opts.part:opts.from!=null?'jump'+opts.from:s.index===firstOf(ch())?'part'+ch():'step'+s.index;
+ const el=$('#'+tag)||$('#step'+s.index);thread.scrollTop+=el.getBoundingClientRect().top-thread.getBoundingClientRect().top-14
+ }
+ }
+ function onscroll(){btn.hidden=thread.scrollHeight-thread.scrollTop-thread.clientHeight<90;btn.style.bottom=($('.actions').offsetHeight+14)+'px';readerPos=thread.scrollTop}
+ const outer=$('.reader');
+ if(!read&&(opts.scroll==null||opts.wait)&&opts.part==null)outer.classList.add('readingMore');
+ position();
+ function detect(initial=false){
+ const gap=thread.scrollHeight-thread.scrollTop-thread.clientHeight;
+ if(outer.classList.contains('readingMore')&&gap<10){
+ outer.classList.remove('readingMore');
+ if(initial===true)position();else thread.scrollTop=thread.scrollHeight;
+ }
+ onscroll()
+ }
+ detect(true);thread.onscroll=()=>detect();save()
+}
+function doChoice(idx){
+ const q=curr().task,o=q.options[+idx];let why='';
+ if(q.type==='quiz'){
+ const okay=idx==q.ans,help=!!isHelped(s.index);
+ record(q.key,'choice',okay,help);
+ why=(okay?'读对了。':'再看一眼。')+q.why
+ }
+ commit(o.label,o.reply?[o.reply]:[],why,o.eng)
+}
+function sendSpell(auto){
+ let a=activeSpell(),[w,p,q,z]=a.row;
+ if(!a)return;
+ if(!auto&&a.val.trim().toLowerCase()!==w){
+ if(!a.val.trim())return emit('可以先点「首字母」');
+ a.miss=true;save();emit('再试一次，或者点「帮我补全」');return
+ }
+ const how=auto?'帮我补全':a.hint||a.miss||s.quizHelp[s.index]?'提示后写出':'独立写出';
+ record(w,'spell',!auto,how!=='独立写出');
+ s.events.at(-1).method=how;
+ const idx=s.index;
+ s.log[idx]={extras:[{who:'me',zh:z,en:p+w+q}],why:(auto?'已帮你补全':how)+' · '+w+'　'+LEX[w].zh};
+ seeScene();s.index++;save();show('play',{from:idx})
+}
+
+// Dictionary, vocabulary notebook, and delayed review
+function audioButtons(w){
+ return '<div class="pron">'+['uk','us'].map(v=>button('sound:'+v+':'+w,'<b>'+(v==='uk'?'英':'美')+'</b> /'+LEX[w][v]+'/ '+i('Volume2',17),'audio '+(s.voice===v?'prefer':''))).join('')+'</div>'
+}
+async function play(w,v){
+ if(audio)audio.pause();
+ if(window.speechSynthesis)window.speechSynthesis.cancel();
+ const fallback=()=>{
+ if(!('speechSynthesis' in window))return emit('这台设备没有可用的英文语音');
+ let msg=new SpeechSynthesisUtterance(w);
+ msg.lang=v==='us'?'en-US':'en-GB';msg.rate=.85;
+ const match=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase()===msg.lang.toLowerCase());
+ if(match)msg.voice=match;
+ msg.onerror=ev=>{if(!['canceled','interrupted'].includes(ev.error))emit('此设备暂时无法朗读')};
+ speechSynthesis.speak(msg)
+ };
+ if(!LEX[w])return fallback();
+ const id=v+'-'+w;
+ if(!window.TRACKS[id])return fallback();audio=new Audio(window.TRACKS[id]);
+ try{await audio.play()}catch(e){if(e.name!=='AbortError')fallback()}
+}
+function remember(w,token,mid){
+ if(review&&view==='review'&&review.queue[review.cur]===w&&!review.answer)review.help=true;
+ if(!s.ended&&(curr().task.key===w||s.spelling[s.index]?.row[0]===w))s.quizHelp[s.index]=true;
+ let t=Date.now();
+ s.look[w]??={first:t,n:0,idx:s.index};
+ s.look[w].n++;s.look[w].last=t;
+ s.history.push({key:w,idx:s.index,time:t});
+ if(getM(mid)&&!choiceData.has(mid))s.original[w]=mid;
+ if(view==='play')s.seen[w]??=t;
+ save()
+}
+function openWord(token,mid){
+ usedChoiceHelp(mid);
+ const map=view==='book'||view==='review'?allForms:base;
+ let w=map[token]||token;
+ if(!map[token]||!LEX[w]){
+ if(view==='play'||view==='review'){s.others??={};s.others[w]=(s.others[w]||0)+1;save()}
+ return pop(()=>`<h2 class="wordtitle">${esc(token)} ${iconBtn('sound:'+s.voice+':'+w,'Volume2','听发音')}</h2><p class="meaning">${esc(window.EXTRA?.[token]||'请查看本句译文')}</p><p class="hint">随文词 · 不计入本篇目标词</p>`,'dictionary')
+ }
+ if(view==='play'||view==='review'||view==='book'){
+ const test=curr().task.key||s.spelling[s.index]?.row[0];
+ if(view==='play'&&test&&(getM(mid)?.en.match(rx)||[]).some(t=>base[normalize(t)]===test))s.quizHelp[s.index]=true;
+  if(view==='play')remember(w,token,mid);else if(view==='review'&&review&&!review.answer&&review.queue[review.cur]===w)review.help=true;
+ }
+ if(view==='play'&&s.index>=0&&curr().task.type==='spell'&&!s.spelling[s.index]&&activeSpell())save();
+ const m=getM(mid)||originalLine(w);
+ const render=()=>{
+ let d=LEX[w],form=w!==token?'<small>'+esc(token)+' 是 '+w+' 的'+(token.endsWith('ing')?' -ing 形式':token.endsWith('ed')?'过去式或过去分词':d.pos.includes('n.')?'复数形式':'第三人称单数形式')+'</small>':'';
+ let orig=sources(w),elsewhere=sources(w,1-world);
+ return `<div class="eyebrow">${hotel&&recurrent.includes(w)?'旧词重逢':activeWords().includes(w)?'本篇目标词':'跨篇词本'}　·　${wordStats(w)}</div><h2 class="wordtitle">${w}${iconBtn('sound:'+s.voice+':'+w,'Volume2','默认发音')}</h2>${form}${audioButtons(w)}
+ <p class="meaning"><em>${d.pos}</em> ${d.zh}</p>
+ ${examTags(w)}
+ ${m?'<blockquote><b>'+highlight(m.en,w)+'</b><br>'+fmt(m.zh)+'</blockquote>':''}
+ <details><summary>更多用法与例句</summary><p>${d.more}</p><p lang="en">${highlight(d.example,w)}</p><p>${d.translation}</p></details>
+ ${orig.length>1?'<details><summary>回看本篇其他原句</summary>'+orig.filter(x=>x.en!==m?.en).map(x=>'<p>'+highlight(x.en,w)+'<br>'+fmt(x.zh)+'</p>').join('')+'</details>':''}
+ ${elsewhere.length?'<details><summary>世界 '+number(1-world)+' · '+worlds[1-world].short+'的原句</summary>'+elsewhere.slice(0,4).map(x=>'<p>'+highlight(x.en,w)+'<br>'+fmt(x.zh)+'</p>').join('')+'</details>':''}
+ <div class="pair"><button data-do="star:${w}" class="btn ghost ${s.star[w]?'faved':''}">${i('Star',19)}${s.star[w]?'已星标':'加星标'}</button>
+ ${button('know:'+w,i('Check',19)+(s.known[w]?'已会 · 撤销':'标为已会'),'btn '+(s.known[w]?'soft':'primary'))}</div>`
+ };pop(render,'dictionary')
+}
+function highlight(line,w){
+ return fmt(line).replace(rx,t=>allForms[normalize(t)]===w?'<mark>'+t+'</mark>':t)
+}
+function bookRows(){
+ let list=target.filter(w=>inScope(w)&&(bookTab==='all'||(bookTab==='stars'?s.star[w]:bookScope==='both'?lookup(w):states[+bookScope].look[w]))).filter(w=>[w,LEX[w].zh,...LEX[w].forms].some(k=>k.includes(filter.trim().toLowerCase())));
+ return !list.length?'<div class="empty">'+i('BookOpen',36)+'<b>'+(filter?'没有找到这个词':bookTab==='stars'?'还没收藏单词':bookTab==='look'?'还没有查词记录':'故事里的词会留在这里')+'</b><p>'+(filter?'试试原形或中文词义。':bookTab==='stars'?'在词卡或总结本里点星标，随时可以移出。':'读过的原句可以随时回看。')+'</p>'+(!filter?button(s.ended?'read:0':'start',s.ended?'回看故事':'去读故事','btn soft'):'')+'</div>':
+ list.map(w=>`<div class="vrow">${iconBtn('sound:'+s.voice+':'+w,'Volume2','朗读 '+w,'speak')}${button('word:'+w,'<b>'+w+'</b><span>'+LEX[w].zh+'</span>','vword')}<small>${wordStats(w)}</small>${iconBtn('star:'+w,'Star',(s.star[w]?'移出':'添加')+'生词本',s.star[w]?'faved':'unfav')}</div>`).join('')
+}
+function bookPage(){const count=kind=>target.filter(w=>inScope(w)&&(!kind||kind==='look'&&(bookScope==='both'?lookup(w):states[+bookScope].look[w])||kind==='star'&&s.star[w])).length;
+return `<div class="narrow">${titleLine('我的词本','review','再看一眼')}<div class="scope">${choices('scope',bookScope,[['both','全部世界'],['0','01 职场'],['1','02 酒店']])}</div><div class="tabs">${[['all','总结本',count()],['look','查过',count('look')],['stars','生词本',count('star')]].map(([k,v,q])=>button('tab:'+k,v+' '+q,k===bookTab?'on':'')).join('')}</div>
+<label class="search">${i('Search',18)}<input id="search" type="search" placeholder="搜索单词、变形或中文意思" value="${esc(filter)}"></label><p class="hint">点单词看原句 · 01 / 02 代表遇见它的世界</p><div id="rows" class="card">${bookRows()}</div></div>`}
+function dueWords(){
+ const trouble=w=>states.flatMap(r=>r.events).some(e=>e.key===w&&(e.kind==='choice'||e.kind==='spell')&&(!e.ok||e.help))&&!s.reviews[w];
+ const now=dayno(),priority=w=>(s.reviews[w]?.miss?50:0)+(trouble(w)?10:0)+(s.star[w]?12:0)+lookup(w)+Math.min(12,now-(s.reviews[w]?.due||now));
+ return target.filter(w=>allSeen(w)&&!s.known[w]&&(lookup(w)||s.star[w]||trouble(w)||s.reviews[w])&&(!s.reviews[w]||s.reviews[w].due<=now)).sort((a,b)=>priority(b)-priority(a))
+}
+function launchReview(){
+ if(!states.some(x=>x.started))return pop(help);
+ let pool=dueWords(),extra=false;
+ if(!pool.length){extra=true;pool=target.filter(w=>allSeen(w)&&!s.known[w]).sort((a,b)=>(s.reviews[a]?.last||0)-(s.reviews[b]?.last||0))}
+ if(!pool.length)return emit('暂时没有待复习的目标词，继续阅读吧');
+ review={queue:pool.slice(0,5),cur:0,from:view==='review'?'book':view,answer:null,help:false,extra,results:[]};show('review')
+}
+function rType(w){
+ let r=s.reviews[w]||{},day=dayno(),ago=day-dayno(startOf(w));
+ if(r.miss)return 'hint';
+ if(ago===0&&!r.last)return 'context';
+ if(r.type==='hint')return 'context';
+ if(r.type==='example'||(ago===0&&r.type==='context'))return 'recall';
+ return 'example'
+}
+function reviewPage(){
+ let r=review,w=r.queue[r.cur],l=r.queue.length;
+ if(!w){return `<div class="narrow summary finish">${heroPic(5)}<h2>这几句，回顾完了</h2><p>回看 ${l} 词 · 自评想起 ${r.results.filter(z=>z==='yes').length} · 新语境独立认出 ${r.results.filter(z=>z==='pass').length}</p><p class="hint">复习结果已保存。隔天再来时，会优先看到需要巩固的词。</p>${button('rback','完成','btn primary block')}</div>`}
+ let type=r.type??=rType(w),d=LEX[w],m=originalLine(w),q=r.answer;
+ let exam=['example','hint'].includes(type);
+ if(!r.opts){r.opts=[...d.choicesEn];for(let j=2;j>0;j--){let k=Math.floor(Math.random()*(j+1));[r.opts[k],r.opts[j]]=[r.opts[j],r.opts[k]]}}
+ let html=`<article class="narrow revise">${titleLine('再看一眼','rback','先到这里')}<div class="reviewtop"><span>${{context:'回到故事',recall:'试着回忆',example:'换个场景',hint:'词义提示'}[type]}</span><span>${r.cur+1} / ${l}</span></div><div class="card recall">
+ <small>${type==='context'?'原句 · 想想当时的意思':type==='example'?'新例句 · 读懂标记的单词':type==='hint'?'选一选这个词的意思':'先试着在心里说出词义'}</small>
+ <div class="rline" lang="en">${type==='context'?highlight(m?.en||w,w):type==='example'?highlight(d.example,w):'<strong>'+w+'</strong>'}</div>
+ ${audioButtons(w)}`;
+ if(q)html+='<div class="feedback"><h3>'+w+' · '+d.zh+'</h3>'+(exam?'<b>'+(q==='yes'?'读对了':q==='no'?'下次再认一次':'已看提示')+'</b>':'')+'<p>'+fmt(type==='context'?m?.zh:type==='example'?d.translation:d.more)+'</p></div>';
+ html+='</div>';
+ if(!q&&exam){
+ const translations=[d.zh,...d.wrong];
+ html+='<div class="ropts">'+answerHint()+r.opts.map((z,j)=>choiceRow('meaning:'+j,j,z,translations[d.choicesEn.indexOf(z)])).join('')+'</div>'+button('hintAnswer','想不起来，看看意思','textlink cent')
+ }else if(!q)html+=button('reveal','查看词义','btn primary block');
+ else if(exam)html+=button('rnext','继续 '+i('ArrowRight',17),'btn primary block');
+ else html+='<div class="ropts self-rate">'+answerHint()+[['no','Forgot','忘记了'],['maybe','Not sure','有点模糊'],['yes','Got it','想起来了']].map(([key,text,zh],j)=>choiceRow('memory:'+key,j,text,zh)).join('')+'</div>';
+ return html+'</article>'
+}
+function scoreReview(choice){
+ const r=review,w=r.queue[r.cur],prev=s.reviews[w]||{},day=dayno(),now=Date.now();
+ let ok=choice==='yes',days=prev.days||[],exam=r.type==='example',check=exam&&ok&&!r.help&&!r.extra&&day>dayno(startOf(w));
+ if(check&&!days.includes(day))days.push(day);
+ if(!ok)days=[];
+ let next=ok?((prev.level||0)+1):0;
+ if(!r.extra||!ok||!prev.last)s.reviews[w]={type:r.type,last:now,lastDay:day,level:next,due:day+[1,1,2,3,8,15][Math.min(5,next)],days,miss:!ok};
+ record(w,r.type,ok,r.help||r.type==='hint'||r.extra,exam&&!r.extra&&day>dayno(startOf(w)));
+ r.results.push(exam?(check?'pass':'seen'):r.type==='hint'?'hint':choice)
+}
+function advanceReview(){
+ review.cur++;review.answer=null;review.help=false;review.opts=null;review.type=null;show('review')
+}
+function duration(v){return Math.floor(v/60)+' 分 '+pad(Math.floor(v%60))+' 秒'}
+function report(){
+ const countKind=(k,only=false)=>s.events.filter(e=>e.kind===k&&(!only||e.ok&&!e.help));
+ const delayed=countKind('example').filter(e=>e.eligible);
+ return {'阅读用时':duration(s.sec),'遇见目标词':Object.keys(s.seen).length+' / 27','查过目标词':Object.keys(s.look).length,'重复查询的目标词':Object.values(s.look).filter(v=>v.n>1).length,'随文词查阅':Object.keys(s.others||{}).length,'整句翻译':s.helps.length+' 次','剧情独立读对':countKind('choice',true).length+' / '+countKind('choice').length,'独立拼写正确':countKind('spell',true).length+' / '+countKind('spell').length,'提示后写出':s.events.filter(x=>x.method==='提示后写出').length,'直接补全':s.events.filter(x=>x.method==='帮我补全').length,'隔天新句独立认出':delayed.length?delayed.filter(e=>e.ok&&!e.help).length+' / '+delayed.length:'待体验','手动标为已会':activeWords().filter(w=>s.known[w]&&s.seen[w]).length}
+}
+function download(){
+ const data={故事:storyTitle,阅读模式:modeName(),学习目标:s.goal,报告:report(),目标词:Object.keys(s.seen).map(w=>({单词:w,查询次数:s.look[w]?.n||0,已收藏:!!s.star[w],认读:wordStats(w)})),互动:s.events.map(a=>({...a,time:new Date(a.time).toLocaleString('zh-CN')}))};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ let link=document.createElement('a');link.href=url;link.download='词案簿-世界'+number(world)+'学习报告-'+today()+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),3e4)
+}
+function reportPop(){
+ return `<div class="eyebrow">词案簿 · 内测</div><h2>本篇学习报告</h2><div class="metrics">${Object.entries(report()).map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')}</div><p class="hint">点击目标词才计入查词。提示后答对、当天回看和自评不会算作隔天独立认出。只记录实际做过的互动。</p>
+ ${button('download',i('Download',18)+' 导出本机报告','btn primary block')}<p class="hint">JSON 文件包含词汇和互动记录，不含昵称。不会自动上传。</p>`
+}
+function endPage(){
+ const spells=s.events.filter(x=>x.kind==='spell');
+ return `<section class="narrow summary endcard"><div class="endart">${heroPic(hotel?0:5)}</div><small>世界 ${number(world)} · 故事完结</small><h2>${hotel?'门开了。她自己开的。':'署名栏里，有你的名字了'}</h2><p>${hotel?'雨庭酒店 · 夜班交班簿':'《给星星一个落点》'}　·　${esc(name())}</p>
+ <div class="card totals">${[['遇见词汇',Object.keys(s.seen).length],['查过词汇',Object.keys(s.look).length],['本篇星标',Object.keys(s.seen).filter(w=>s.star[w]).length]].map(([k,v])=>'<div><b>'+v+'</b>'+k+'</div>').join('')}</div>
+ ${spells.length?'<div class="results">'+spells.map(e=>button('word:'+e.key,'<b>'+e.key+'</b><span>'+(e.method||(e.ok&&!e.help?'独立写出':'已用帮助'))+'</span>'+i('ChevronRight',16),'resultrow')).join('')+'</div>':''}
+ <p class="hint">${hotel?'本篇 21 个新词，6 个词也在世界 01 出现。':'下一篇会带上 6 个旧词，在酒店里换个场景再见。'}<br>${canSave?'词本、角色和本篇进度已保存在当前浏览器。':'此环境无法永久保存，请先导出报告。'}</p>
+ ${!hotel?doorway():''}
+ ${button('review','再看一眼 · 最多 5 词 '+i('ArrowRight',17),'btn primary block')}${button('report',i('ChartColumnIncreasing',18)+' 我的学习报告','btn ghost block')}
+ <div class="row">${button('nav:book','翻开总结本','textlink')}${button('read:0','完整聊天记录','textlink')}${button('nav:world','小世界','textlink')}</div></section>`
+}
+
+function mePage(){
+ const item=(a,ic,t,info='')=>button(a,i(ic,20)+'<b>'+t+'</b><small>'+info+'</small>'+i('ChevronRight',17),'settingrow');
+ return `<div class="narrow">${titleLine('我的档案')}<div class="profile">${heroPic(0)}<div><h2>${esc(name())}</h2><p>${worlds[world].job}　·　${s.goal}</p>${button('edit','更改角色 '+i('Pencil',14),'textlink')}</div></div>
+ <div class="card menu">${item('settings','Settings2','阅读与发音',modeName()+' · '+(s.voice==='uk'?'英式':'美式'))}${item('report','ChartColumnIncreasing','内测学习报告')}${item('help','CircleHelp','玩法说明')}${item('credits','Info','材料与声音')}${s.started?item('again','RotateCcw','重新体验本篇'):''}</div><p class="hint">数据仅保存在此浏览器，清除网站数据会删除存档。<br>词案簿 · 双世界试玩版</p></div>`
+}
+function examTags(w){
+ const a=EXAM[w];
+ if(!a)return '<div class="tagrow">'+['四级','六级','雅思'].map(t=>chip(t,s.goal===t?'highlight':'')).join('')+'<small>首篇材料收录</small></div>';
+ const rows=[['四级',a[0]+' 句'],['六级',a[1]+' 句'],['雅思',a[2]+' 次']];
+ return '<div class="tagrow examtags">'+rows.map(([k,z])=>chip(k+' '+z,s.goal===k?'highlight':'')).join('')+'</div><details class="examnote"><summary>真题样本 · 怎么看这些数字</summary><p>四、六级分别统计 76 套真题中含这个词的句子。雅思取剑桥 1–14 册中该拼法的出现次数。统计口径不同，不能直接比较。'+(w==='recognize'?'另计英式拼法 recognise 30 次。':'')+'</p></details>'
+}
+function credits(){return '<h2>材料与声音</h2><p class="desc">两篇故事均为原创。酒店篇参照懒笔记四级与六级真题句频榜、GouTA 剑桥雅思 1–14 册词频统计。词卡显示样本记录，涵盖不同词义，无官方排名。首篇沿用原词表。</p><p class="desc">目标词使用本地双口音合成发音（Kokoro 82M，Emma 与 Heart）。其他词用设备朗读。插画及角色使用图像生成工具，图标采用 Lucide。</p>'+button('close','知道了','btn primary block')}
+
+let last=Date.now(),idleAt=last;
+function tick(){
+ const now=Date.now();if(view==='play'&&!s.ended&&!document.hidden&&now-idleAt<120000){
+ s.sec+=Math.max(0,Math.min(now-last,20000)/1000)
+ }last=now
+}
+setInterval(()=>{tick();if(view==='play')save()},5000);
+window.addEventListener('pagehide',()=>{tick();save()});
+document.addEventListener('visibilitychange',()=>{last=Date.now();idleAt=last;save()});
+function refresh(){
+ if(view==='play'){const old=$('.thread').scrollTop;renderStory({scroll:old,wait:!!$('.readingMore'),recap:!!$('#resumeHere')})}
+ else if(view==='book'){const caret=$('#search')?.value||'';$('main.book').innerHTML=bookPage();$('#search').value=caret;}
+ else if(view!=='review')$app.innerHTML=header()+'<main class="page '+view+'">'+({home,world:worldPage,me:mePage,end:endPage}[view]||home)()+'</main>'+nav();
+ if(stack.length)renderPop(true)
+}
+function usedChoiceHelp(mid){
+ const entry=choiceData.get(mid);if(!entry)return;
+ if(entry.action.startsWith('meaning:')&&review&&!review.answer)review.help=true;
+ if(view==='play'&&entry.action.startsWith('opt:')&&curr().task.type==='quiz')s.quizHelp[s.index]=true;
+}
+function toggleChinese(mid){
+ const on=!translated(mid),choice=choiceData.has(mid);
+ if(choice){if(on)visibleChoices.add(mid);else visibleChoices.delete(mid)}
+ else s.shown[mid]=on;
+ if(on){
+ usedChoiceHelp(mid);
+ s.helps.push({mid,time:Date.now()});
+ const key=curr().task.key||s.spelling[s.index]?.row[0];
+ if(key&&view==='play'&&(getM(mid)?.en?.match(rx)||[]).some(k=>base[normalize(k)]===key))s.quizHelp[s.index]=true;
+ }
+ const stream=$('.thread'),pinned=stream&&stream.scrollHeight-stream.scrollTop-stream.clientHeight<8;
+ $$('[data-bubble="'+mid+'"]').forEach(el=>{
+  const z=$('.zh',el);if(z)z.hidden=!on;
+  $('.translate',el)?.classList.toggle('on',on);
+  if(choice&&on&&z){
+    const panel=el.closest('.actions,.sheet');
+    if(panel){const diff=z.getBoundingClientRect().bottom-panel.getBoundingClientRect().bottom;if(diff>0)panel.scrollTop+=diff+8}
+    else if(z.getBoundingClientRect().bottom>innerHeight-86)el.scrollIntoView({block:'center'});
+  }
+ });
+ if(pinned)stream.scrollTop=stream.scrollHeight;
+ if(stream)stream.onscroll?.();
+ save()
+}
+let held=0,orig=null,heldPointer=null,consumed=false;
+function clearHeld(){clearTimeout(held);held=0}
+document.addEventListener('pointerdown',e=>{
+ idleAt=Date.now();clearHeld();consumed=false;
+ const b=e.target.closest('[data-bubble]');
+ if(!b||e.target.closest('.translate')||e.button!==0||!e.isPrimary)return;
+ heldPointer=e.pointerId;orig=[e.clientX,e.clientY];
+ held=setTimeout(()=>{
+  if(b.isConnected){consumed=true;toggleChinese(b.dataset.bubble)}
+  held=0
+ },480)
+});
+document.addEventListener('pointermove',e=>{if(held&&e.pointerId===heldPointer&&Math.hypot(e.clientX-orig[0],e.clientY-orig[1])>8)clearHeld()},{passive:true});
+for(const ev of ['pointercancel','pointerup'])document.addEventListener(ev,e=>{if(e.pointerId===heldPointer)clearHeld()});
+window.addEventListener('blur',clearHeld);
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-bubble]'))e.preventDefault()});
+document.addEventListener('input',e=>{
+ idleAt=Date.now();let el=e.target;
+ if(el.id==='nick')draft.name=el.value;
+ if(el.id==='search'){filter=el.value;$('#rows').innerHTML=bookRows()}
+ if(el.id==='entry')activeSpell().val=el.value
+});
+document.addEventListener('submit',e=>{if(e.target.id==='fill'){e.preventDefault();sendSpell(false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length)closePop()});
+document.addEventListener('click',e=>{
+ if(consumed&&e.detail!==0){consumed=false;e.preventDefault();return}
+ if(e.target.classList.contains('shade'))return closePop();
+ let el=e.target.closest('[data-do]');if(!el||el.disabled||stack.length&&!layer.contains(el))return;
+ const [a,k,v]=el.dataset.do.split(':'),idx=s.index;
+ switch(a){
+ case 'world':travel(+k);break;
+ case 'travel':travel(+k,true);break;
+ case 'changeRole':pop(setup,'onboard',false);break;
+ case 'scope':bookScope=k;filter='';show('book');break;
+ case 'listen':commit('');break;
+ case 'nav':filter='';if(k==='book'){bookTab='all';bookScope='both';}show(k);break;
+ case 'close':closePop();break;
+ case 'goal':pop(()=>'<h2>学习目标</h2>'+choices('setGoal',s.goal,goals)+'<p class="hint">故事和角色不变，词卡会突出当前目标的样本数据。</p>'+button('close','完成','btn primary block'));break;
+ case 'settings':pop(settings);break;
+ case 'mode':s.mode=k;refresh();break;
+ case 'voice':s.voice=k;refresh();break;
+ case 'setGoal':s.goal=k;refresh();break;
+ case 'locked':emit('读完前一节，就能解锁这一节');break;
+ case 'help':pop(help);break;
+ case 'credits':pop(credits);break;
+ case 'start':startStory();break;
+ case 'identity':draft.name=draft.name.trim();pop(identity,'idpass');break;
+ case 'enter':Object.assign(s,draft,{name:draft.name.trim()||'小禾',started:true,startedAt:Date.now()});syncShared();show('play');break;
+ case 'edit':draft={name:s.name,chara:s.chara,mode:s.mode,goal:s.goal};pop(()=>setup().replace('领取工牌','保存档案').replace('data-do="identity"','data-do="saveProfile"'),'onboard');break;
+ case 'saveProfile': Object.assign(s,draft,{name:draft.name.trim()||'小禾'});show('me');break;
+ case 'draft-chara':case 'draft-goal':case 'draft-mode':draft[a.slice(6)]=k;renderPop(true);break;
+ case 'read':show('play',{part:+k});break;
+ case 'leave':case 'rest':show('home');if(a==='rest')emit('已保存，随时可以继续');break;
+ case 'recap':pop(()=>'<h2>前情提要</h2>'+recap()+(s.index>0&&!s.ended?'<h4>查到这里</h4><p class="desc">'+recapLine(s.index)+'</p>':'')+button('close','回到故事','btn primary block'));break;
+ case 'docs':pop(dossier);break;
+ case 'zh':toggleChinese(k);break;
+ case 'advanceRead':{let t=$('.thread');t.scrollBy({top:Math.max(100,t.clientHeight-56),behavior:'smooth'});break}
+ case 'latest':$('.thread').scrollTop=$('.thread').scrollHeight;break;
+ case 'go':case 'stop':commit('');break;
+ case 'opt':doChoice(k);break;
+ case 'proof':pop(proofSheet,'wideSheet');break;
+ case 'pick':if(s.selection.includes(k))s.selection=s.selection.filter(x=>x!==k);else if(hotel)s.selection=[k];else if(s.selection.length<2)s.selection.push(k);else return emit('已选两份，再点一次可取消');renderPop(true);break;
+ case 'pair':
+ if(hotel){
+  if(!s.selection.length)return emit('先点字母选一条记录');
+  if(s.selection.includes('hold'))proofOK(!!s.solved);
+  else{s.solved++;s.selection=[];renderPop(true);emit('找一找写有 pickup 的便条')}
+  break;
+ }
+ if(s.selection.length<2)return emit('请选两份证据');
+ s.selection=s.selection.filter(id=>curr().task.ans.includes(id));
+ if(s.selection.length===2)proofOK(!!s.solved);else{s.solved++;renderPop(true);emit(s.selection.length?'保留了选对的一份，再找另一份':'换一组记录试试，留意作者和时间')}break;
+ case 'explain':proofOK(true);break;
+ case 'skipspell':commit(curr().task.otherwise[0],[],'',curr().task.otherwise[1]);break;
+ case 'initial':{let z=activeSpell();z.hint=true;if(!z.val||z.miss&&!z.row[0].startsWith(z.val.toLowerCase()))z.val=z.row[0][0];let top=$('.thread').scrollTop;renderStory({scroll:top,recap:!!$('#resumeHere')});$('#entry').focus();break}
+ case 'complete':sendSpell(true);break;
+ case 'word':openWord(k,el.dataset.mid);break;
+ case 'star':case 'know':{let map=a==='star'?s.star:s.known;if(map[k])delete map[k];else map[k]=true;
+ if(view==='play')$$('.word').forEach(node=>{if(base[normalize(node.textContent)]===k){node.classList.toggle('target',!s.known[k]);node.classList.toggle('starred',!!s.star[k])}});
+ if(view==='book')refresh();else if(stack.length)renderPop(true);emit(a==='star'?s.star[k]?'已加入生词本':'已移出生词本':s.known[k]?'已会 · 仍然可以点词查询':'已取消标记');break}
+ case 'sound':play(v,k);el.classList.add('playing');setTimeout(()=>el.classList.remove('playing'),800);break;
+ case 'tab':bookTab=k;filter='';show('book');break;
+ case 'finish':tick();s.ended=true;s.endDate=Date.now();show('end');break;
+ case 'end':show('end');break;
+ case 'review':launchReview();break;
+ case 'memory':scoreReview(k);advanceReview();break;
+ case 'reveal':review.answer='shown';show('review');break;
+ case 'hintAnswer':review.help=true;review.answer='skip';scoreReview('skip');show('review');break;
+ case 'meaning':review.answer=review.opts[k]===LEX[review.queue[review.cur]].choicesEn[0]?'yes':'no';scoreReview(review.answer);show('review');break;
+ case 'rnext':advanceReview();break;
+ case 'rback':show(review.from);break;
+ case 'report':pop(reportPop);break;
+ case 'download':download();break;
+ case 'again':pop(()=>'<h2>重新体验？</h2><p class="desc">会清空本篇剧情进度和报告，保留个人档案、查词、复习记录、星标和已会状态。需要时请先导出报告。</p>'+button('restart','确认重新开始','btn primary block')+button('close','保留进度','btn ghost block'));break;
+ case 'restart':{let old=s;const samples={};for(const w of Object.keys(s.seen)){let m=sources(w)[0];if(m)samples[w]={en:m.en,zh:m.zh}}s=defaults();for(let k of ['chara','name','goal','voice','mode','look','history','star','known','reviews','seen'])s[k]=old[k];s.samples=samples;s.started=true;syncShared();s.startedAt=Date.now();show('play');break}
+ }
+ save()
+});
+show(states.some(o=>o.started)?'home':'world');save();if(!canSave)emit('当前环境不能存档，请在普通浏览器打开');
+
+
+</script><script>window.TRACKS={}</script><script async src="voice-0-27ff67ce.js"></script><script async src="voice-1-04ee25d2.js"></script><script async src="voice-2-0b499a16.js"></script><script async src="voice-3-3aa24b17.js"></script><!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--></body></html>
